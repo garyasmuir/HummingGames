@@ -36,6 +36,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .people button{border:0;padding:8px;text-decoration:underline;font-weight:500;min-height:44px;background:none}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}legend{font-weight:500;margin-bottom:6px}fieldset p{flex:1 1 220px}
 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.arenas button{padding:8px 14px}
 /* choose */
 .pick{display:grid;gap:20px}.who{display:flex;gap:16px;align-items:center}.who svg{width:92px;height:110px}
 @media(min-width:680px){.pick{grid-template-columns:1fr 1fr}}
@@ -874,8 +875,8 @@ om:{die:['In my day...','Speak up!','Where\'s my tea?','I\'m due a nap'],ow:['Mi
 of:{die:['Ooh, me hip!','Is that you, dear?','I left the oven on','Well, I never'],ow:['Mind my knees!','You cheeky devil!','Not my best coat!'],yay:['Who\'s for cake?','Serves you right, dear','Kettle on!']},
 ox:{die:['In my day...','Speak up!','I\'m due a nap'],ow:['Mind my knees!','My good hip!'],yay:['Kettle on!','Still got it']}};
 const cry=(p,k,n)=>{const l=(CRY[band(p)+(p.g||'x')]||CRY[band(p)])[k];return l[n%l.length]};
-const HIS={m:{his:'his',him:'him'},f:{his:'her',him:'her'},x:{his:'their',him:'them'}};
-const pron=(x,p)=>x.replace(/\{(his|him)\}/g,(m,k)=>HIS[p.g||'x'][k]);
+const HIS={m:{his:'his',him:'him',he:'he',himself:'himself'},f:{his:'her',him:'her',he:'she',himself:'herself'},x:{his:'their',him:'them',he:'they',himself:'themselves'}};
+const pron=(x,p)=>x.replace(/(^|[.!?]\s+)?\{(his|him|he|himself)\}/g,(m,s,k)=>{const w=HIS[p.g||'x'][k];return s===undefined?w:s+w[0].toUpperCase()+w.slice(1)});
 // Kills that depend on who is dying. Children only ever get the gentle set.
 const WHOK={
 c:['{v} shouted "you can\'t get me, I\'m on base" at {a}. There was no base.','{a} beat {v} at tag. Very, very finally.','{v} asked {a} "why?" forty times. {a} ran out of answers and pressed the big red eject button.','{v} stopped to pick up a really good stick. {a} already had a better one.','{v} hid by covering {his} own eyes. {a} was not fooled.','{v} demanded a rematch with {a}, lost that too and stormed off to the afterlife.','{v} told {a} "my dad\'s bigger than you". {v}\'s dad was not there.'],
@@ -963,6 +964,112 @@ const TWISTS=[
 const BROKE=['{v}\'s weapon snapped in half. {v} is now holding a handle.','{v} dropped their weapon down a hole and is pretending it was on purpose.','{v} hit somebody so hard that the weapon has resigned.','{v}\'s weapon fell to bits. It was made on a Friday.'];
 
 </script><script>
+// The nastier half of the script. Only used in Brutal mode, and only when everyone involved is 13 or over.
+const add=(o,k,...l)=>o[k].push(...l);
+add(KB,'slash',
+'{a} swung {w} in one long, lazy arc. {v} looked relieved for a second, then slid apart in the middle like a badly stacked cake.',
+'{a} opened {v} from collar to belt with {w}. Everything {v} had been keeping inside came out to see what the fuss was about.',
+'{a} took {v}\'s arms off with {w}, one at a time, so {v} could see the second one coming. {v} tried to applaud the technique and could not.',
+'{v} said "it\'s just a flesh wound". {a} went back in with {w} and got the bone, the other bone and the tree behind {v}.',
+'{a} sliced {v} so finely with {w} that you could read a newspaper through the pieces. Someone has asked for {v} on rye.',
+'{a} buried {w} in the top of {v}\'s skull. {v} wandered about for a full minute asking who had turned the lights down.');
+add(KB,'bonk',
+'{a} brought {w} down on {v}\'s head. There was a crunch, then a squelch, then a sort of whistle as the last thought got out.',
+'{a} hit {v} with {w} until the noise changed from "thud" to "splosh", then gave it ten more for luck.',
+'{a} caught {v} under the chin with {w}. {v}\'s jaw is in a hedge. The rest of {v} is still trying to say "ow" without it.',
+'{a} used {w} to fold {v}\'s knees the wrong way, then the elbows, then the neck. {v} now fits in hand luggage.',
+'{a} smacked {v} so hard with {w} that both of {v}\'s eyes swapped sides. {v} saw the second blow coming twice.',
+'{a} beat {v} into the mud with {w}. When it was over, they had to work out which bits were mud.');
+add(KB,'shot',
+'{a} put {w} in through {v}\'s left ear and out through the right. It met nothing on the way.',
+'{a} hit {v} in the throat with {w}. {v}\'s last words were a wet gargle that three viewers have complained about.',
+'{a} pinned {v} to a wall with {w}, like a butterfly in a museum. A big, sweary, leaking butterfly.',
+'{v} looked down, saw {w} sticking out of {his} chest and tried to pull it out. {a} advised against it. It was good advice.',
+'{a} got {v} through the eye with {w}. {v} took it well, for about four seconds, then fell on the other end.',
+'{a} hit {v} in the stomach with {w}. {v}\'s lunch left first, followed by breakfast and then {v}.');
+add(KB,'crush',
+'{a} hit {v} with {w} so hard that {v} burst like a dropped lasagne. There is some on the camera.',
+'{v} went under {w} feet first, so the head had time to give a running commentary. {a} asked for quiet.',
+'{a} parked {w} on {v}\'s ribs and listened to them go, one by one, like bubble wrap.',
+'{a} used {w} to push {v} into the ground until only the hands were showing. They were both making the same rude gesture.',
+'{a} rolled {w} over {v}, and {v} came out of both ends like toothpaste.',
+'After {a} was finished with {w}, {v} had to be collected with a dustpan. They found the hat, some teeth and an opinion.');
+add(KB,'launch',
+'{a} sent {v} over a cliff with {w}. {v} hit the first ledge, the second ledge, a goat, and finally the ground, which took it personally.',
+'{a} fired {v} into the sky with {w}. {v} came down as a light drizzle over two postcodes.',
+'{a} used {w} on {v}, who left so quickly that the boots stayed behind. There are still feet in them.',
+'{a} blasted {v} into a cliff face with {w}. {v} peeled off slowly, like wet wallpaper, and landed in a heap marked "misc".',
+'{v} took off sideways, thanks to {a} and {w}, went through a tree and was finally stopped by another tree and an autopsy.');
+add(KB,'burn',
+'{a} set {v} alight with {w}. {v} ran about screaming, popping and spitting like bacon, then settled down to a gentle smoulder.',
+'{a} cooked {v} with {w} until the skin went crispy and the fat ran clear. A stock cube was found nearby.',
+'{a} melted {v} with {w}. {v} went from the top down, like a candle, still complaining until it reached the mouth.',
+'{v}\'s hair went first, then the eyebrows, then {v}. {a} kept {w} pointed at {him} the whole time and hummed.',
+'{a} used {w} on {v}, who swelled, split and burst like a sausage nobody had pricked.');
+add(KB,'beast',
+'{a} let {w} loose on {v}. It went in through the stomach, had a look round and came out wearing the liver as a hat.',
+'{a} pointed at {v}, and {w} did the rest. {v} was dragged off by the ankle, leaving ten long finger marks in the dirt.',
+'{w} got hold of one end of {v} and {a} got hold of the other. They made a wish.',
+'{v} was eaten alive by {w}. {a} says the screaming stopped at around the kneecaps, but the swearing went on much longer.',
+'{a} set {w} on {v}. All that came back was a belt, half an ear and a very satisfied burp.');
+add(KB,'poison',
+'{a} got {v} with {w}. {v} foamed at the mouth, then at the ears, then at places that are not supposed to foam.',
+'{v} turned the colour of old ham, thanks to {a} and {w}, then brought up something that still had a pulse.',
+'{a} used {w} on {v}, whose tongue swelled up until it was wearing {him}.',
+'{v}\'s bones went soft, courtesy of {a} and {w}. {v} slumped, sagged and finally had to be poured into the coffin.',
+'{a} poisoned {v} with {w}. The next twenty minutes were loud, colourful and came from both ends at once.');
+add(KB,'tangle',
+'{a} wrapped {v} so tightly in {w} that {v} popped out of the top, like a grape.',
+'{a} tied one end of {w} to {v} and the other to a passing truck. {v} came along in instalments.',
+'{a} bundled {v} up in {w} and left {him} for the ants. The ants started with the eyelids and did a lovely tidy job.');
+FB.push(
+'{a} pulled {v}\'s arm off and slapped {him} with it, shouting "stop hitting yourself" until {v} did.',
+'{a} got both thumbs into {v}\'s eyes, as far as the second knuckle, then used {v} as a bowling ball.',
+'{a} stamped on {v} for so long that it became a dance. There were steps. Some of the others joined in.',
+'{a} reached down {v}\'s throat, got a firm grip on something and turned {him} inside out like a sock.',
+'{a} bit {v}\'s nose off, spat it out and complained about the seasoning.',
+'{a} twisted {v}\'s head all the way round to see what would happen. It came off, is what happened.',
+'{a} punched {v} in the ribs until they came out of the back, then played them like a xylophone.');
+SB.push(
+'{v} got so hungry that {he} started on {his} own fingers. {he} got as far as the wrist, and said it needed ketchup.',
+'{v} died in the night, was used as a windbreak until dawn, and as a table until lunch.',
+'{v}\'s stomach finally gave up waiting for food and ate {v}\'s other organs instead.',
+'{v} keeled over from exhaustion and was half eaten by foxes before anyone noticed. {v} noticed.');
+
+const HB2={
+jungle:['The jaguar bit through {v}\'s neck with a noise like someone treading on a crisp packet, then dragged {him} up a tree by the face to finish later.','{v} went under the quicksand mouth open, still swearing. The last bubble came up an hour later and it was also a swear word.','The berries made {v} bleed from both ears, then the eyes, then the fingernails. {v} described the taste as "quite moreish".','The python squeezed {v} until the ribs snapped and the eyes stuck out like doorbells, then swallowed {him} feet first so {he} could watch.','The piranhas had {v} down to the bone in ninety seconds. {v}\'s skeleton climbed out, looked down, screamed and fell to bits.','The ancient trap fired spikes through {v}\'s feet, knees, hips and hat. {v} is now a coat rack, and quite a good one.'],
+tundra:['The polar bear peeled {v} like a satsuma, ate the segments and wore the skin for the rest of the afternoon.','The avalanche packed {v} so tightly into the snow that {he} came out as a cube.','{v} fell through the ice, froze with {his} mouth open and is now being used by a seal as a letterbox.','{v}\'s nose snapped off in the cold. {v} bent down to pick it up and both ears fell off. {he} should have stopped there. {he} sneezed.','The yeti pulled off {v}\'s legs, arms and head, lined them up in order of size and seemed very pleased.','The walrus speared {v} on both tusks and wore {him} around for the evening, like a scarf that screamed.'],
+desert:['{v}\'s brain boiled in the skull with a sound like a kettle. {v} said "somebody should get that" and dropped dead.','The rattlesnake got {v} in the face. The head swelled to the size of a beach ball, went purple and, after a long creak, went off.','{v} hit the cactus with {his} whole body and stuck there. It took the buzzards two days to unpick {him}.','The sandstorm took {v}\'s skin off, then the muscles, then polished what was left. {v} would look lovely on a mantelpiece.','The vultures pulled {v} open like a parcel and argued over the kidneys while {v} asked them to keep it down.','The mummy wrapped {v} up alive and packed each organ in a labelled jar. One jar is still shouting.'],
+park:['{v}\'s head met a low beam at sixty miles an hour. The body carried on round the track twice with both arms in the air. It bought the photo.','The animatronic pirates keelhauled {v} under the log flume, forty times, to a jaunty tune. The water is out of order.','The teacups spun {v} so fast that everything inside {him} moved to the edges. What got out of the cup was hollow.','The clown pulled a string of handkerchiefs out of {v}\'s mouth. They were not handkerchiefs. It went on for eleven metres.','{v} flew off the pirate ship and through the candyfloss machine. {he} came out pink, fluffy and on a stick.','The thing in the ball pit sucked {v} under and spat {him} back up one bone at a time. There are more red balls than there used to be.'],
+manor:['{v} fell on the spikes and slid slowly to the bottom, making the noise of a boot coming out of mud. The butler has put down newspaper.','The ghost walked through {v} and took the skeleton with it. The rest of {v} landed on the carpet with a slap.','The vampire drank {v} until {he} crumpled up like an empty crisp packet, then blew into {him} and popped {him}.','The ceiling came down inch by inch. {v} held it up with {his} hands, then {his} head, then only {his} teeth, and then it was very thin and very quiet.','The butler\'s soup dissolved {v} from the inside. {v} said "compliments to the chef", and {his} jaw fell in the bowl.','The rats went in through {v}\'s trouser legs and came out through the collar. They had brought a trolley.'],
+garden:['The flytrap shut on {v} at the waist. The legs ran off. The top half has two weeks of being digested to think about it.','{v} had bees in both ears, down the throat and up the nose. {he} buzzed for a bit, swelled up like a bouncy castle and split along the seam.','The paving slabs landed on {v} with a wet clap. {v} squirted out between them and has been grouted in.','The trolley hit {v} at the shins and scooped up the rest. {v} went through the café, the cacti and the woodchipper demo, in that order.','The giant koi bit {v} off at the ankles, then the knees, then the waist, like a breadstick.','The robot mower caught {v} by the hair and did the rest on setting four. The lawn has never looked so well fed.'],
+volcano:['{v} waded into the lava by accident and sank at walking pace. {he} got shorter and shorter, still arguing, until it was only a hand, and it was not waving.','The bridge snapped and {v} hit the rocks so hard that {his} skeleton arrived a moment before {he} did.','{v} inhaled so much hot ash that {he} set like concrete. Somebody has already chalked their name on {him}.','The ground opened, took {v} to the waist and shut. {v}\'s top half is furious. {v}\'s bottom half is somewhere in the mantle.','The lava bomb hit {v} square in the chest and kept going. {v} looked through the hole, said "well, that\'s draughty" and toppled into it.','The cult cut {v} into equal portions, one for each god. There are nineteen gods. It took all evening and somebody lost count.'],
+seaside:['The seagulls had {v}\'s eyes out like two pickled eggs, then came back for the rest with their mates and a bit of vinegar.','The riptide fed {v} into a ferry propeller. The passengers on the left-hand side have been offered a free wash.','{v} drowned up to the neck, very slowly, while a crab went in at one nostril and set up home.','The donkey kicked {v}\'s head clean off. It landed in a bucket, was turned upside down, and made a really good sandcastle.','The shark bit {v} in two and swam in circles with the legs still kicking out of its mouth. The top half gave directions to the lifeguard.','The whelk came back up. Then {v}\'s stomach came up. Then everything else came up, in alphabetical order, ending with a shoe.']};
+const FREAK2={
+'a lightning strike':'The lightning went in at {v}\'s hat and out at the boots, cooking everything on the way. {v}\'s eyeballs went "ping", like a microwave.',
+'a falling satellite':'The satellite drove {v} six feet into the ground, which saved on the funeral. One of {his} legs is now getting Channel 5.',
+'their own trap':'{v} landed on {his} own spikes, all nine of them, and had time to admire how evenly they were spaced before {he} slid down.',
+'a grand piano':'The piano came down on {v}, who burst through the keys. {his} teeth have replaced the high notes and it now plays slightly flat. So is {v}.',
+'a furious goose':'The goose went down {v}\'s throat head first to get at something it wanted. It came out the hard way, honking.',
+'a cough':'{v} sneezed so violently that {his} brain came out, said hello and could not be persuaded to go back in.',
+'a landmine':'The landmine sent {v} up as one person and brought {him} down as a jigsaw. The edges have been found, but the middle is going to take ages.',
+'a badger':'The badger dug straight through {v} to get to the other side. There was room to walk round.',
+'a cooking accident':'{v} tried to put out a pan fire with {his} face. It worked, in a sizzling, sticky, smells-like-Sunday sort of way.',
+'gravity':'{v} fell two hundred feet and landed on {his} feet, which came up through {his} shoulders.',
+'mystery meat':'The mystery meat fought its way back out of {v} through the front. It is now two places higher on the leaderboard.',
+'a rogue drone':'The drone took {v}\'s head off with its propellers and carried it round the arena for some lovely aerial shots.'};
+
+// Extra sentence after a death
+const CODA=['The clean-up crew brought a mop, looked at it, and went back for a shovel.','A bit of {v} has landed in somebody\'s tea. They have fished it out and carried on drinking.','{v}\'s family have been sent a card, a voucher and most of {him}.','The slow-motion replay has been banned in nine countries.','{v} is survived by a thumb, which is still twitching.','They will be finding bits of {v} in the undergrowth until spring.','{v} will be remembered as a stain, a smell and a cautionary tale.','The commentator has been sick into his own hat.','A crow has already gone off with the best bits.','{v}\'s last thought was "ow". So was the one before it.','The coroner has written "all of it" under cause of death.','The coffin will be closed. And mostly full of sawdust.','Several viewers have asked for the recipe.','{v} twitched for a while, but only for attention.','The bin bags have been labelled one to six. Number four is missing.','There was a smell of burnt hair and disappointment.','{v}\'s scream is available as a ringtone.','Two of the camera crew have quit, and one has asked for seconds.','They have laid a rose on the spot where {v} died, and on the three other spots.','Somebody has already nicked {his} shoes. One of them was not empty.','The front row did get wet. It was in the terms and conditions.','{v}\'s mum was watching. So was {v}\'s dentist, who has recognised something in a tree.'];
+const HURTB=['{a} hit {v} so hard that something fell out. {v} has put it in a pocket for later.','{a} bit a lump out of {v} and chewed it while keeping eye contact.','{a} dragged {v} face first across some gravel. {v} now has a face like a dropped pizza.','{a} broke three of {v}\'s ribs, then used the fourth to pick {his} teeth.','{a} stamped on {v}\'s hand. The fingers now point in five different directions, one of them at {a}.','{a} punched {v} in the mouth. {v} spat out two teeth, a filling and somebody else\'s tooth.','{a} ripped a handful of hair off {v}, and some of what it was attached to.','{a} beat {v} until {his} nose moved house. It is under the left eye now, and has a nice view.','{a} left {v} in a ditch, bleeding, swearing and trying to push something back in.','{a} knocked {v} about so badly that {v} thanked {him} by mistake.'];
+HURTB[9]='{a} knocked {v} about so badly that {v} apologised to a tree on the way out.';HURTB[3]='{a} broke three of {v}\'s ribs, then gave the fourth a little tap to be polite.';
+const HURTWB=['{a} took a slice off {v} with {w}. It is on the floor, and a fox is looking at it.','{a} buried {w} in {v}\'s leg. {v} hopped off at speed, leaving a very easy trail to follow.','{a} opened {v} up a bit with {w}. {v} is holding it closed with one hand and a leaf.','{a} got {v} across the back with {w}. You can see things in there that {v} never knew {he} had.','{a} caught {v} in the face with {w}. {v} will not be needing a mask at Halloween.','{a} went at {v} with {w} until {v} played dead, very convincingly, by nearly being dead.','{a} parted {v}\'s hair with {w}, and then some of the scalp.','{a} stuck {w} in {v}\'s shoulder. {v} ran off so fast that {a} had to ask for it back.'];
+// Things that can be lost along the way: {v} has lost {his} ...
+const PARTS=['left ear','right ear','little finger','big toe','nose','front teeth','left kneecap','both eyebrows','spare kidney','thumb','right elbow','sense of smell','left eyelid','appendix','two favourite toes','funny bone','belly button','tonsils','left eyeball','chin'];
+const LOST=['{v} has lost {his} {p}.','{v}\'s {p} did not make it.','{v} went back to look for {his} {p}. A bird had it.','{v} now has no {p}, and says it is quite freeing.','{v} has put {his} {p} in a sandwich bag, in case anybody can sew.'];
+QB.push('{v} found a severed hand and has been high-fiving {himself}.','{v} ate somebody\'s ear, thinking it was a dried apricot. Then ate the other one, knowing it was not.','{v} is stitching {his} own leg shut with fishing line and calling it "arts and crafts".','{v} made a necklace of teeth. Some of them are {his}.','{v} has been having a long chat with a severed head. The head is losing the argument.','{v} squeezed something on {his} foot, and it hit a tree nine metres away.','{v} slept under a pile of bodies for warmth and has complained about the snoring.','{v} coughed up something with legs, and has given it a name.','{v} is boiling a boot. There is still some foot in it, which is the best bit.','{v} has a maggot-infested wound and has started charging them rent.','{v} is sharpening a thigh bone and will not say whose.','{v} was sick in {his} own helmet, forgot, and put it back on.');
+
+</script><script>
 let R=Math.random;const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)],clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 // Age decides stamina (peaks in the twenties) and experience (keeps climbing). The rest is luck.
@@ -981,7 +1088,7 @@ function simulate(people,arena,seed,answers=[],rest=true,opt={}){
   finally{R=Math.random}}
 function play(people,arena,answers,rest,out,used,brutal){
   const A=ARENAS[arena],wp={};[...A.weapons,...A.scraps].forEach(w=>wp[w[0]]=w);
-  const T=people.map((p,i)=>({...p,s:{...p.s},i,asked:0,sh:'',cl:'',rg:0,hp:30+p.s.health*7,en:70+p.s.stamina*3,w:null,k:0,on:true,f:TRAITS[p.q]?.[3]}));
+  const T=people.map((p,i)=>({...p,s:{...p.s},i,asked:0,sh:'',cl:'',rg:0,hp:30+p.s.health*7,en:70+p.s.stamina*3,w:null,k:0,on:true,ls:[],f:TRAITS[p.q]?.[3]}));
   const heat=.6+R()*.9,peril=.6+R()*.9;let mood='',revived=false; // some games are bloodier or more dangerous than others
   T.forEach(t=>{if(t.f==='lives')t.sh='Nine Lives';if(t.f==='armed')t.w=pick(A.scraps)[0]});
   let day=1,ph='The cache',dead=[];
@@ -990,7 +1097,7 @@ function play(people,arena,answers,rest,out,used,brutal){
   const least=(l,key=x=>x)=>{const n=l.map(x=>used[hid(key(x))]||0),m=Math.min(...n),x=pick(l.filter((_,i)=>n[i]===m)),h=hid(key(x));used[h]=(used[h]||0)+1;return x},line=l=>least(l);
   const rough=(...t)=>brutal&&t.every(x=>x.age>=13),adult=(...t)=>brutal&&t.every(x=>x.age>=18);
   const say=(t,x,who={},w='',more)=>{const ids=Object.values(who);
-    out.push({d:day,p:ph,t,...more,x:x.replace(/\{(\w)\}/g,(m,c)=>c==='w'?w:who[c]?`{#${who[c].i}}`:m),ch:ids.map(t=>({i:t.i,hp:Math.max(0,Math.round(t.hp)),w:t.w,k:t.k,on:t.on,pw:perks(t)}))})};
+    out.push({d:day,p:ph,t,...more,x:x.replace(/\{(\w)\}/g,(m,c)=>c==='w'?w:who[c]?`{#${who[c].i}}`:m),ch:ids.map(t=>({i:t.i,hp:Math.max(0,Math.round(t.hp)),w:t.w,k:t.k,on:t.on,pw:perks(t),ls:[...t.ls]}))})};
   let qn=0;
   // opts: [label, note]. Returns the index chosen.
   const ask=(t,x,opts,k,b,ic)=>{const n=qn++;t.asked++;
@@ -1000,7 +1107,10 @@ function play(people,arena,answers,rest,out,used,brutal){
   // f: who did it (a), who to (v), with what (w) or what caused it (c), cartoon type and picture
   const kill=(v,x,{a,w,c,k='flop',ic='skull'})=>{const f={v:v.i,a:a?.i,w,c,k,ic};
     if(v.sh){const n=v.sh;v.sh='';v.hp=15;return say('saved',a?`{a} had {v} beaten, but the ${n} saved {v}'s life. It is used up now.`:`{v} should be dead, but the ${n} saved them. It is used up now.`,a?{a,v}:{v},'',{f})}
+    x=pron(x,v);if(rough(v,...(a?[a]:[]))&&R()<.45)x+=' '+pron(line(CODA),v);
     v.on=false;v.hp=0;dead.push(v);if(a){a.k++;if(pow(v)>pow(a)){a.w=v.w;x+=` {a} also takes ${v.w}.`}}v.w=null;say('dead',x,a?{a,v}:{v},w,{f})};
+  // serious injuries are remembered for the rest of the game
+  const maim=(t,r)=>{if(!r||R()>.4)return'';const l=PARTS.filter(p=>!t.ls.includes(p));if(!l.length)return'';const p=line(l);t.ls.push(p);return' '+pron(line(LOST),t).replace('{p}',p)};
   const fight=(a,b,ba=0,bb=0)=>{if(!a.on||!b.on)return;
     if(b.cl){const n=b.cl;b.cl='';return say('box',n[0]==='F'?'{a} came looking for {v}, stepped over what looked like a corpse and left. It was {v}.':'{a} walked straight past {v}, who was under the Invisibility Bedsheet trying not to giggle.',{a,v:b})}
     const sc=t=>t.s.strength+pow(t)*1.05+t.s.speed*.6+t.s.experience*.5+t.s.intelligence*.5+t.en/25+t.rg+(t.f==='chaos'?R()*34-9:R()*16)+(t.f==='late'?day*1.3:t.f==='early'?6-day*1.7:0);
@@ -1008,16 +1118,16 @@ function play(people,arena,answers,rest,out,used,brutal){
     const h=b.hp;b.hp-=(day===1?28:20)+(x-y)*2.6+R()*22+day*3;a.hp=Math.max(6,a.hp-R()*14);a.en-=8;b.en-=10;
     const w=a.w,[ic,k]=w?PIC[w]:['fist','bonk'],r=rough(a,b);
     const wg=whoGroup(b);
-    if(b.hp<=0)kill(b,wg&&R()<.3?pron(line(WHOK[wg]),b):w?r&&R()<.6?line(KB[k]):R()<.85&&(r||!wp[w].x)?line(wp[w].slice(2)):line(ANYW):line(r?[...FB,...FISTS]:FISTS),{a,w:w||'bare hands',k,ic});
-    else say('hurt',w&&R()<.6?line(HURTW):line(HURT),{a,v:b},w,{f:{a:a.i,v:b.i,w:w||'bare hands',n:Math.round(h-b.hp)}});
+    if(b.hp<=0)kill(b,wg&&R()<(r?.18:.3)?pron(line(WHOK[wg]),b):w?r&&R()<.8?line(KB[k]):R()<.85&&(r||!wp[w].x)?line(wp[w].slice(2)):line(ANYW):line(r?[...FB,...FISTS]:FISTS),{a,w:w||'bare hands',k,ic});
+    else say('hurt',(w&&R()<.6?line(r?[...HURTWB,...HURTW]:HURTW):line(r?[...HURTB,...HURT]:HURT)).replace(/^[^]*$/,m=>pron(m,b)+maim(b,r)),{a,v:b},w,{f:{a:a.i,v:b.i,w:w||'bare hands',n:Math.round(h-b.hp)}});
     if(a.f==='thief'&&b.w&&pow(b)>pow(a)){[a.w,b.w]=[b.w,null];say('gain','{v} also robbed {b} and now has {w}.',{v:a,b},a.w)}
     else if(w&&a.w===w&&live().length>1&&R()<(a.f==='clumsy'?.3:.1)){a.w=null;say('ok',line(BROKE),{v:a})}};
-  const hurtBy=(v,n,x,die,f)=>{v.hp-=n;v.hp<=0?kill(v,die(),f):say(f.box?'trap':'hurt',x,{v},'',{f:{v:v.i,c:f.c,ic:f.ic,n:Math.round(n)}})};
+  const hurtBy=(v,n,x,die,f)=>{v.hp-=n;v.hp<=0?kill(v,die(),f):say(f.box?'trap':'hurt',x+maim(v,rough(v)),{v},'',{f:{v:v.i,c:f.c,ic:f.ic,n:Math.round(n)}})};
   const hazard=v=>{
-    const lk=v.f==='luck'?3:v.f==='curse'?-2.5:0;if(rough(v)&&R()<.3-lk*.05){const z=least(FREAK,z=>z[0]);return hurtBy(v,16+R()*34+day*4,z[3],()=>line(z.slice(4)),{c:z[0],k:z[1],ic:z[2]})}
+    const lk=v.f==='luck'?3:v.f==='curse'?-2.5:0;if(rough(v)&&R()<.3-lk*.05){const z=least(FREAK,z=>z[0]);return hurtBy(v,16+R()*34+day*4,z[3],()=>line([FREAK2[z[0]],...z.slice(4)]),{c:z[0],k:z[1],ic:z[2]})}
     const i=least(A.hazards.map((_,i)=>i).filter(i=>i<4||rough(v)),i=>DANGER[arena][i][0]),z=A.hazards[i],c=DANGER[arena][i][0],r=v.s[KEY[z[0]]||z[0]]+R()*12-day*.6+lk;
     const alt=n=>WAYS[z[0]][n].replace(/\{h\}/g,c);if(r>10)return say('ok',line([z[1],alt(1)]),{v});
-    hurtBy(v,20+R()*36+day*5,line([z[2],alt(2)]),()=>rough(v)?line([HB[arena][i],...z.slice(3)]):line(z.slice(3)),{c,k:HPIC[c][1],ic:HPIC[c][0]})};
+    hurtBy(v,20+R()*36+day*5,line([z[2],alt(2)]),()=>rough(v)?R()<.85?line([HB[arena][i],HB2[arena][i]]):line(z.slice(3)):line(z.slice(3)),{c,k:HPIC[c][1],ic:HPIC[c][0]})};
   const gas=(v,n)=>T.forEach(t=>{if(t.on&&t!==v)t.hp=Math.max(4,t.hp-n)});
   const everyone=v=>Object.fromEntries([['v',v],...live().filter(t=>t!==v).map(t=>['_'+t.i,t])]);
   const power=v=>{const o=live().filter(t=>t!==v),b=o.length?pick(o):null,armed=o.filter(t=>pow(t)>pow(v));
@@ -1050,7 +1160,7 @@ function play(people,arena,answers,rest,out,used,brutal){
   const danger=t=>{const i=least(DANGER[arena].map((_,i)=>i).filter(i=>i<4||rough(t)),i=>DANGER[arena][i][0]),[h,x]=DANGER[arena][i],nat=A.hazards[i][0],ks=shuffle([nat,...shuffle(Object.keys(WAYS).filter(k=>k!==nat)).slice(0,2)]),
       c=ks[ask(t,x,ks.map(k=>[WAYS[k][0],`Uses ${KEY[k]||k}: ${t.s[KEY[k]||k]}`]),'danger',null,HPIC[h][0])],W=WAYS[c].map(l=>l.replace(/\{h\}/g,h));
     if(t.s[KEY[c]||c]+(c===nat?2.5:0)+R()*12-day*.6+(t.f==='luck'?3:t.f==='curse'?-2.5:0)>9)return say('ok',W[1],{v:t});
-    hurtBy(t,20+R()*32+day*5,W[2],()=>rough(t)&&R()<.6?line([HB[arena][i]]):line(W.slice(3)),{c:h,k:HPIC[h][1],ic:HPIC[h][0]})};
+    hurtBy(t,20+R()*32+day*5,W[2],()=>rough(t)&&R()<.8?line([HB[arena][i],HB2[arena][i]]):line(W.slice(3)),{c:h,k:HPIC[h][1],ic:HPIC[h][0]})};
   const meet=(t,b)=>{const c=ask(t,`{v} has spotted {b} up ahead, ${b.w?`holding ${b.w}`:'unarmed'} and looking ${b.hp<30?'half finished':b.hp<60?'a bit battered':'annoyingly healthy'}.`,[['Attack',`You get the jump on them. Strength: ${t.s.strength}`],['Sneak past',`Uses speed: ${t.s.speed}. Get caught and they strike first.`],['Offer a truce',`Uses intelligence: ${t.s.intelligence}. Share food, or get walloped.`]],'meet',b);
     if(c===0)return fight(t,b,3);
     if(c===1){if(t.s.speed+R()*10>7){t.en+=6;return say('ok',line(SNEAK),{v:t,b})}
@@ -1115,7 +1225,7 @@ function play(people,arena,answers,rest,out,used,brutal){
       for(const t of shuffle(live())){
         if(!t.on||done.has(t)||live().length<2)continue;done.add(t);
         t.en-=(13-t.s.stamina)*.9+day;
-        if(t.en<0){t.hp-=8-t.en*.3;if(t.hp<=0){kill(t,line(rough(t)?[...SB,...SPENT]:SPENT),{c:'exhaustion'});continue}}
+        if(t.en<0){t.hp-=8-t.en*.3;if(t.hp<=0){kill(t,line(rough(t)&&R()<.8?SB:SPENT),{c:'exhaustion'});continue}}
         const o=live().filter(x=>x!==t);
         if(asks.has(t)){dilemma(t,o,feast);continue}
         if(R()<(t.f==='nosy'?.24:.09)){box(t,o);continue}
@@ -1125,7 +1235,7 @@ function play(people,arena,answers,rest,out,used,brutal){
         else if(r<f+hz+.12&&day<7){const g=(t.s.intelligence+t.s.experience)*2;t.en=Math.min(110,t.en+20+g);t.hp=Math.min(30+t.s.health*7,t.hp+8);if(quiet++<4)eat(t)}
         else if(r<f+hz+.16&&day<7){t.en=Math.min(110,t.en+40);t.hp=Math.min(30+t.s.health*7,t.hp+22);say('gain',line(GIFT),{v:t})}
         else if(r<f+hz+.28&&!t.w){t.w=least(R()<.4?A.weapons:A.scraps,w=>w[0])[0];say('gain',line(ARMED),{v:t},t.w)}
-        else if(quiet++<3){const b=o.find(x=>!done.has(x));if(b&&!final&&R()<.3)say('ok',line(adult(t,b)?[...PB,...PAIRS]:PAIRS),{v:t,b});else if(whoGroup(t)&&R()<.35)say('ok',pron(line(WHOQ[whoGroup(t)]),t),{v:t});else say('ok',line(R()<.3?A.quiet:adult(t)&&R()<.7?QB:QUIET),{v:t})}
+        else if(quiet++<3){const b=o.find(x=>!done.has(x));if(b&&!final&&R()<.3)say('ok',line(adult(t,b)?[...PB,...PAIRS]:PAIRS),{v:t,b});else if(whoGroup(t)&&R()<.35)say('ok',pron(line(WHOQ[whoGroup(t)]),t),{v:t});else say('ok',pron(line(R()<.25?A.quiet:adult(t)&&R()<.85?QB:QUIET),t),{v:t})}
       }}
     ph='Night';rollcall()}
   const last=live().sort((a,b)=>b.hp-a.hp);last.slice(1).forEach(v=>v.sh='');last.slice(1).forEach(v=>kill(v,line(SPENT),{c:'exhaustion'}));
@@ -1135,7 +1245,7 @@ function play(people,arena,answers,rest,out,used,brutal){
 {
 const $=q=>document.querySelector(q),app=$('#app'),SK='peckish-v1';
 const HOME=['#ffd23f','#23130f','#fff3c4','#c81e3a','#fff'];
-const VERSION='2.0',VER=5;const SEX={m:'Male',f:'Female',x:'Other'};let S={v:'setup',ppl:[],n:0,ver:VER,tone:'brutal',seen:{},past:[]},timer,auto=false,err='',edit=null;
+const VERSION='2.1',VER=6;const SEX={m:'Male',f:'Female',x:'Other'};let S={v:'setup',ppl:[],n:0,ver:VER,tone:'brutal',seen:{},past:[]},timer,auto=false,err='',edit=null;
 const save=()=>{if(globalThis.NET?.on)return;try{localStorage.setItem(SK,JSON.stringify(S))}catch{}};
 
 const face=p=>`<svg viewBox="6 16 74 88" aria-hidden="true">${bean(p)}</svg>`;
@@ -1172,15 +1282,18 @@ const verdict=e=>{const f=e.f;return e.t==='dead'?`<h2>${f.a!=null?`${nm(f.a)} k
 const foot=e=>{const f=e.f;if(!f)return'';const hp=e.ch.find(h=>h.i===f.v)?.hp;
  return e.t==='dead'?(f.a!=null?`<span>Weapon: ${f.w}. ${nm(f.a)} now has ${e.ch.find(h=>h.i===f.a).k} kill${e.ch.find(h=>h.i===f.a).k===1?'':'s'}.</span>`:''):f.n?`<span>${nm(f.v)} loses ${f.n} health and has ${hp} left.</span>`:''};
 function fold(n){const st=S.ppl.map(t=>({hp:30+t.s.health*7,w:null,k:0,on:true}));S.ev.slice(0,n).forEach(e=>e.ch.forEach(h=>st[h.i]=h));return st}
+const AN={jungle:'Jungle',tundra:'Frozen tundra',desert:'Desert',park:'Theme park',manor:'Haunted manor',garden:'Garden centre',volcano:'Volcano',seaside:'Seaside'};
+const arenas=()=>`<fieldset class="arenas"><legend>Arena</legend>${['',...Object.keys(ARENAS)].map((k,i)=>`<button data-a="pickArena" data-i="${i}" aria-pressed="${(S.pick||'')===k}">${k?AN[k]:'Surprise me'}</button>`).join('')}</fieldset>`;
 const V={
 setup(){paint(HOME);scene('home',S.ppl);const e=S.ppl.find(t=>t.id===edit);
  return `<div><h1>Humming Games</h1><p>Add everyone, pass the phone round, and find out who lasts longest. Look out for power-up boxes, and be ready to make some terrible decisions. Two people minimum, no maximum.</p></div>
  <form id="f"><label for="nm">Name<input id="nm" maxlength="24" autocomplete="off" value="${e?esc(e.name):''}"></label><label for="ag">Age<input id="ag" inputmode="numeric" maxlength="3" autocomplete="off" value="${e?e.age:''}"></label><fieldset class="sex"><legend>Character</legend>${Object.entries(SEX).map(([k,n])=>`<label><input type="radio" name="sx" id="sx-${k}" value="${k}" ${e?.g===k?'checked':''}><span>${n}</span></label>`).join('')}</fieldset><button>${e?'Save change':'Add player'}</button></form><p id="err" role="alert">${esc(err)}</p>
  ${S.ppl.length?`<ul class="people">${S.ppl.map(t=>`<li>${face(t)}<div><b>${esc(t.name)}</b><br>${t.g&&t.g!=='x'?SEX[t.g]+', ':'Age '}${t.age}${t.bot?', computer':''}${t.g?'':'<br>Tap Edit to pick male or female'}</div><button data-a="edit" data-i="${t.id}" aria-label="Edit ${esc(t.name)}">Edit</button><button data-a="del" data-i="${t.id}" aria-label="Remove ${esc(t.name)}">Remove</button></li>`).join('')}</ul>`:'<p class="card">Nobody has volunteered yet. Age sets your stamina and experience, and how your character looks and behaves. Luck sets the rest.</p>'}
- <fieldset><legend>Style</legend><button data-a="tone" data-i="0" aria-pressed="${S.tone!=='mild'}">Brutal</button><button data-a="tone" data-i="1" aria-pressed="${S.tone==='mild'}">Family friendly</button><p>${S.tone==='mild'?'Slapstick only. Nothing gory or rude.':'Dark, gory and rude. Under-13s still get the milder deaths.'}</p></fieldset>
+ ${arenas()}
+ <fieldset><legend>Style</legend><button data-a="tone" data-i="0" aria-pressed="${S.tone!=='mild'}">Brutal</button><button data-a="tone" data-i="1" aria-pressed="${S.tone==='mild'}">Family friendly</button><p>${S.tone==='mild'?'Slapstick only. Nothing gory or rude.':'Extremely gory, dark and rude. Under-13s still get the milder deaths.'}</p></fieldset>
  <div class="row"><button class="go" data-a="start" ${S.ppl.length<2?'disabled':''}>${S.ppl.length<2?'Add at least two players':`Send ${S.ppl.length} into the arena`}</button><button data-a="bot">Add a computer rival</button>${S.ppl.length?'<button data-a="clear">Clear all</button>':''}</div><p style="font-size:14px">Version ${VERSION}</p>`},
 arena(){const A=ARENAS[S.ar];paint(A.pal);scene(S.ar,S.ppl);
- return `<div><h1>${A.name}</h1><p>${A.blurb}</p></div><div><h3>In the weapons cache</h3></div><ul class="tags">${A.weapons.map(w=>`<li>${cap(w[0].replace(/^an? /,''))}</li>`).join('')}</ul><div class="row"><button class="go" data-a="choose">Meet the players</button><button data-a="spin">Pick another arena</button></div>`},
+ return `<div><h1>${A.name}</h1><p>${A.blurb}</p></div><div><h3>In the weapons cache</h3></div><ul class="tags">${A.weapons.map(w=>`<li>${cap(w[0].replace(/^an? /,''))}</li>`).join('')}</ul><div class="row"><button class="go" data-a="choose">Meet the players</button></div>${arenas()}`},
 choose(){const t=S.ppl[S.c],A=ARENAS[S.ar],h=S.ppl.filter(x=>!x.bot&&!x.o),sp=t.s.speed;scene(S.ar,S.ppl);paint(A.pal);
  return `<div class="pick"><div class="card" style="display:grid;gap:16px"><div class="who">${face(t)}<div><h2>${esc(t.name)}</h2><p>Age ${t.age}. Player ${h.indexOf(t)+1} of ${h.length}</p></div></div><div class="st">${Object.entries(t.s).map(([k,v])=>`<span>${cap(k)}</span><span class="bar"><i style="width:${v*10}%"></i></span><b>${v}</b>`).join('')}</div>${TRAITS[t.q]?`<p><b>Secret trait: ${TRAITS[t.q][0]}</b><br>${TRAITS[t.q][1]}</p>`:''}</div>
  <div class="choice"><h2>Run for the cache?</h2><p>${sp>7?'You are quick. You could get first pick of the weapons.':sp>3?'Your speed is average. This could go either way.':'You are not built for speed. Most of the good stuff may be gone.'}</p><button class="go" data-a="run">Run for the weapons<span>Good chance of a proper weapon. Good chance of a fight.</span></button><button data-a="hide">Head for cover<span>Safe for now. You may end up defending yourself with ${A.scraps[0][0]}.</span></button></div></div>
@@ -1191,7 +1304,7 @@ play(){const e=S.ev[S.i],last=S.i+1>=S.ev.length,st=fold(S.i+1),n=st.filter(x=>x
  return `<div class="row" style="justify-content:space-between"><h2>Day ${e.d}${e.p==='Night'?', night':''}</h2><b>${n} of ${S.ppl.length} left</b></div>
  <div id="now" class="card ${e.t==='dead'?'dead':''}" aria-live="polite">${verdict(e)}<p>${tx(e.x)}</p>${foot(e)}</div>
  <div class="row ctl"><button class="go" data-a="next">${!last?'Next':S.ask?`${esc(S.ppl[S.ask.i].name)} must decide`:'See the roundup'}</button><button data-a="auto" aria-pressed="${auto}">${auto?'Pause':'Auto play'}</button><button data-a="skip">Skip day</button></div>
- <ul class="people stat">${ord.map(i=>{const t=S.ppl[i],q=st[i];return`<li class="${q.on?'':'gone'}">${q.on?face(t):`<svg viewBox="14 40 56 62" aria-hidden="true">${stone}</svg>`}<div><b>${esc(t.name)}</b><br>${q.on?(q.w?cap(q.w):'Unarmed'):'Out'}${q.k?`, ${q.k} kill${q.k>1?'s':''}`:''}${q.on&&q.pw?.length?`<br><b>${q.pw.join(' + ')}</b>`:''}${q.on?`<div class="bar" role="img" aria-label="Health ${q.hp} of ${30+t.s.health*7}"><i style="width:${q.hp/(30+t.s.health*7)*100}%"></i></div>`:''}</div></li>`}).join('')}</ul>
+ <ul class="people stat">${ord.map(i=>{const t=S.ppl[i],q=st[i];return`<li class="${q.on?'':'gone'}">${q.on?face(t):`<svg viewBox="14 40 56 62" aria-hidden="true">${stone}</svg>`}<div><b>${esc(t.name)}</b><br>${q.on?(q.w?cap(q.w):'Unarmed'):'Out'}${q.k?`, ${q.k} kill${q.k>1?'s':''}`:''}${q.ls?.length?`<br>Missing: ${q.ls.join(', ')}`:''}${q.on&&q.pw?.length?`<br><b>${q.pw.join(' + ')}</b>`:''}${q.on?`<div class="bar" role="img" aria-label="Health ${q.hp} of ${30+t.s.health*7}"><i style="width:${q.hp/(30+t.s.health*7)*100}%"></i></div>`:''}</div></li>`}).join('')}</ul>
  ${log.length?`<section><h2>So far</h2><ul class="log">${log.reverse().map(g=>`<li class="hd">${g.k}</li>`+g.l.reverse().map(q=>`<li class="${q.t==='dead'?'x':''}">${tx(q.x)}</li>`).join('')).join('')}</ul></section>`:''}`},
 ask(){const q=S.ask,t=S.ppl[q.i],mx=30+q.s.health*7,e=S.ev.at(-1),st=fold(S.ev.length);paint(ARENAS[S.ar].pal);$('#scene').innerHTML=moment(q.b!=null&&q.k!=='box'&&q.k!=='buffet'?{k:'pair',v:q.i,b:q.b,ask:1}:{k:'danger',v:q.i,ic:q.ic||{box:'gift',buffet:'pie',weak:'skull'}[q.k],ask:1},S.ppl,SC[S.ar],e.p==='Night');
  return `<div class="pick"><div class="choice"><div class="who">${face(t)}<div><h2>${esc(t.name)}, your call</h2>${S.ppl.filter(x=>!x.bot&&!x.o).length>1&&!t.o?`<p>Pass the phone to ${esc(t.name)}.</p>`:''}</div></div><p style="font-size:20px;font-weight:500;line-height:1.35">${tx(q.x)}</p>${q.opts.map((o,i)=>`<button ${i?'':'class="go"'} data-a="answer" data-i="${i}">${tx(optx(o[0],q))}<span>${tx(optx(o[1],q))}</span></button>`).join('')}</div>
@@ -1199,7 +1312,7 @@ ask(){const q=S.ask,t=S.ppl[q.i],mx=30+q.s.health*7,e=S.ev.at(-1),st=fold(S.ev.l
  <div class="row"><button data-a="luck">Let fate choose</button><button data-a="noask">Stop asking for the rest of this game</button></div>`},
 end(){const {st,d,win,top,sc}=round();paint(ARENAS[S.ar].pal);$('#scene').innerHTML=moment({k:'win',v:win},S.ppl,SC[S.ar]);const F=S.ev.find(e=>e.t==='dead'),rn=S.ppl.filter(t=>t.run).length;
  const aw=[['First out',nm(d[0].i),'Thanks for coming.'],['So close',nm(d.at(-1).i),'Second place. The first loser.'],top>=0?['Most dangerous',nm(top),`${st[top].k} kill${st[top].k>1?'s':''}. Sleep with one eye open.`]:['Most dangerous',`<b>${ARENAS[S.ar].name}</b>`,'Nobody beat anybody. Embarrassing.'],['The scenery',`<b>${sc} of ${d.length}</b>`,'killed by the arena, hunger or their own ideas.'],['Cache gamble',`<b>${rn} ran for it</b>`,rn?`${S.ev.filter(e=>e.t==='dead'&&e.d===1).length} of them never saw day two.`:'Cowards, all of you.'],['Twists',`<b>${S.ev.filter(e=>e.t==='twist').length}</b>`,S.ev.some(e=>e.t==='twist')?[...new Set(S.ev.filter(e=>e.t==='twist').map(e=>e.tw))].join(', ')+'.':'A suspiciously normal game.'],['Mystery boxes',`<b>${S.ev.filter(e=>e.pu).length} power-ups</b>`,`and ${S.ev.filter(e=>e.t==='trap').length} nasty surprises.`]];
- return `<div><h1>${esc(S.ppl[win].name)} wins!</h1><p>Survived ${S.ev.at(-1).d} day${S.ev.at(-1).d>1?'s':''} in ${ARENAS[S.ar].name} with ${st[win].hp} health left, ${st[win].k||'no'} kill${st[win].k===1?'':'s'}, and ${st[win].w||'nothing but their bare hands'}.</p></div>
+ return `<div><h1>${esc(S.ppl[win].name)} wins!</h1><p>Survived ${S.ev.at(-1).d} day${S.ev.at(-1).d>1?'s':''} in ${ARENAS[S.ar].name} with ${st[win].hp} health left, ${st[win].k||'no'} kill${st[win].k===1?'':'s'}, and ${st[win].w||'nothing but their bare hands'}.${st[win].ls?.length?` Still missing: ${st[win].ls.join(', ')}.`:''}</p></div>
  <div class="row"><button class="go" data-a="again">Play again, same people</button><button data-a="change">Change players</button><button data-a="copy">Copy results</button></div>
  <div class="aw">${aw.map(a=>`<div class="card"><h3>${a[0]}</h3><span style="font-size:20px;overflow-wrap:anywhere">${a[1]}</span><span>${a[2]}</span></div>`).join('')}</div>
  <section><h2 style="margin-bottom:14px">How it all went wrong</h2><ol class="rank"><li><span>1</span><div>${nm(win)}<br>Survived. Will be unbearable about it.</div></li>${[...d].reverse().map((x,i)=>`<li><span>${i+2}</span><div>${d.length<25?`<div class="toon">${cartoon(x.e.f,S.ppl,SC[S.ar],1)}</div>`:''}<h3>${nm(x.i)}</h3><b>Day ${x.e.d}. Killed by ${x.a?`${nm(x.e.f.a)} with ${x.e.f.w}`:cz(x.e.f)}.</b><br>${tx(x.e.x)}</div></li>`).join('')}</ol></section>`}};
@@ -1207,7 +1320,7 @@ function round(){const st=fold(S.ev.length),raw=S.ev.filter(e=>e.t==='dead').map
 
 const draw=()=>{clearTimeout(timer);app.innerHTML=V[S.v]();save();globalThis.NET?.after();if(S.v==='play'&&auto)timer=setTimeout(()=>act.next(),1500+S.ev[S.i].x.length*32)};
 const go=v=>{S.v=v;draw();scrollTo(0,0)};
-const spin=()=>{const o=Object.keys(ARENAS).filter(k=>!S.past.includes(k));S.ar=pick(o);S.past=[...S.past,S.ar].slice(-5)};
+const spin=()=>{if(S.pick&&ARENAS[S.pick])return S.ar=S.pick;const o=Object.keys(ARENAS).filter(k=>!S.past.includes(k)&&k!==S.ar);S.ar=pick(o);S.past=[...S.past,S.ar].slice(-5)};
 const human=i=>{while(i<S.ppl.length&&(S.ppl[i].bot||S.ppl[i].o))i++;return i};
 const decide=t=>t.run=R()<.25+t.s.speed*.06;
 const step=()=>{S.c=human(S.c+1);if(S.c<S.ppl.length)go('choose');else begin()};
@@ -1219,7 +1332,7 @@ const act={
  tone(i){S.tone=i?'mild':'brutal';draw()},
  bot(){const l=RIVALS.filter(x=>!S.ppl.some(t=>t.name===x[0])),x=l.length?pick(l):['Rival '+(S.n+1),ri(18,80)];S.ppl.push({id:S.n++,name:x[0],age:x[1],g:RIVALSEX[x[0]]||pick(['m','f']),bot:true});err='';draw()},
  del(i){S.ppl=S.ppl.filter(t=>t.id!==i);if(edit===i)edit=null;draw()},edit(i){edit=i;draw();$('#nm').focus()},clear(){S.ppl=[];edit=null;err='';draw()},
- start(){err='';edit=null;fresh()},spin(){spin();draw()},choose(){S.c=-1;step()},
+ start(){err='';edit=null;fresh()},pickArena(i){S.pick=['',...Object.keys(ARENAS)][i];if(S.v==='arena')spin();const id=S.v==='setup'?['nm','ag'].map(k=>$('#'+k).value):0,x=$('[name=sx]:checked')?.value;draw();if(id){$('#nm').value=id[0];$('#ag').value=id[1];if(x)$('#sx-'+x).checked=true}},choose(){S.c=-1;step()},
  run(){S.ppl[S.c].run=true;step()},hide(){S.ppl[S.c].run=false;step()},fate(){S.ppl.forEach((t,i)=>{if(i>=S.c&&!t.o)decide(t)});begin()},
  back(){do S.c--;while(S.ppl[S.c].bot||S.ppl[S.c].o);draw()},
  next(){if(S.i+1<S.ev.length){S.i++;draw()}else if(S.ask)go('ask');else{auto=false;if(S.used){S.seen=S.used;S.used=null}go('end')}},
@@ -1233,7 +1346,7 @@ app.addEventListener('submit',e=>{e.preventDefault();const name=$('#nm').value.t
  if(bad){$('#err').textContent=bad;return}
  if(edit!==null)Object.assign(S.ppl.find(t=>t.id===edit),{name,age,g});else S.ppl.push({id:S.n++,name,age,g});edit=null;err='';draw();$('#nm').focus()});
 const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(SK))}catch{}
- if(o&&V[o.v]&&Array.isArray(o.ppl))S=o.ver===VER?o:{...S,ppl:o.ppl.map(t=>({...t,g:t.g||RIVALSEX[t.name]})),n:o.n,ar:o.ar,tone:o.tone||S.tone,seen:o.seen||{},past:o.past||[]};try{draw()}catch{S={...S,v:'setup'};draw()}
+ if(o&&V[o.v]&&Array.isArray(o.ppl))S=o.ver===VER?o:{...S,ppl:o.ppl.map(t=>({...t,g:t.g||RIVALSEX[t.name]})),n:o.n,ar:o.ar,tone:o.tone||S.tone,seen:o.seen||{},past:o.past||[],pick:o.pick||''};try{draw()}catch{S={...S,v:'setup'};draw()}
  if(d?.nm&&$('#nm')){$('#nm').value=d.nm;$('#ag').value=d.ag;if(d.sx)$('#sx-'+d.sx).checked=true}};
 globalThis.GAME={V,act,draw,go,app,esc,paint,HOME,scene,face,run,answer,begin,decide,get S(){return S},set S(x){S=x},stop(){auto=false}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,nm:$('#nm')?.value,sx:$('[name=sx]:checked')?.value,ag:$('#ag')?.value}));
@@ -1313,9 +1426,9 @@ function show(S,me){const app=G.app;
   if(S.v==='setup'){G.paint(G.HOME);G.scene('home',S.ppl);app.innerHTML=me?`<div><h1>You are in, ${esc(me.name)}</h1><p>Waiting for the host to start. Keep this page open.</p></div>${people(S)}<div class="row"><button data-n="rejoin">Change my details</button></div>`:form(N.joined?'The host has taken you out of the game. You can join again.':'');return}
   if(S.v==='choose'||S.v==='wait'){
     if(me&&me.run===undefined&&N.sent!==S.gid){S.c=S.ppl.indexOf(me);app.innerHTML=V.choose();app.querySelector('.row')?.remove();app.querySelector('.who p').textContent=`Age ${me.age}`;app.querySelectorAll('.choice [data-a]').forEach(b=>{b.dataset.n=b.dataset.a;delete b.dataset.a});return}
-    app.innerHTML=V.arena();app.querySelector('.row').innerHTML=`<p class="card">${me?'Choice made. Waiting for the others.':'The others are choosing. You can watch this one and join the next.'}</p>`;return}
+    app.innerHTML=V.arena();app.querySelector('.arenas')?.remove();app.querySelector('.row').innerHTML=`<p class="card">${me?'Choice made. Waiting for the others.':'The others are choosing. You can watch this one and join the next.'}</p>`;return}
   app.innerHTML=V[S.v]();
-  if(S.v==='arena')app.querySelector('.row').innerHTML='<p class="card">Take a good look round. The host will start in a moment.</p>';
+  if(S.v==='arena')app.querySelector('.arenas')?.remove(),app.querySelector('.row').innerHTML='<p class="card">Take a good look round. The host will start in a moment.</p>';
   if(S.v==='play')app.querySelector('.ctl').remove();
   if(S.v==='end')app.querySelectorAll('[data-a=again],[data-a=change]').forEach(b=>b.remove());
   if(S.v==='ask'){const t=S.ppl[S.ask.i];app.querySelector('.pick+.row')?.remove();
