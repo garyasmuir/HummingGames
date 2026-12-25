@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>The Peckish Games</title>
+<title>Humming Games</title>
 <meta name="description" content="A comic last-one-standing party game to play with friends, each on your own phone.">
-<meta property="og:title" content="The Peckish Games">
+<meta property="og:title" content="Humming Games">
 <meta property="og:description" content="Join in and try not to die first.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -225,7 +225,7 @@ quiet:['{v} is sitting in a parked car eating sandwiches and staring at the sea 
 };
 const FISTS=['{a} beat {v} using only their bare hands and some very hurtful comments.','{a} tickled {v} until it stopped being funny.','{a} challenged {v} to a thumb war. It escalated.','{a} pushed {v} off something tall while pointing at something else.','{a} said "is that your shoelace?" to {v}. It was the last thing {v} checked.','{a} put {v} in a headlock and simply forgot to let go.','{a} told {v} a story about their commute. {v} did not make it to the roundabout.','{a} and {v} ran at each other in slow motion. {a} had been practising.','{a} bored {v} to death with holiday photos.','{a} dug a hole, covered it with leaves and waited. {v} said "ooh, leaves".'];
 const ANYW=['{v} said "you wouldn\'t dare" to {a}, who was holding {w} and would.','{a} crept up on {v} with {w}. {v} was busy explaining their winning strategy out loud.','{v} asked {a} for a fair fight. {a} looked at {w} and said no.','{a} shouted "catch!" and threw {w}. {v}, sadly, was never good at catching.','{v} and {a} agreed to put weapons down on three. {a} is not good with numbers and kept {w}.','{a} hid round a corner with {w}. {v} came round the corner.','{v} asked {a} "what are you going to do with {w}?" It was the wrong question.','{a} chased {v} three times round the arena with {w} and won on the last lap.'];
-const SPENT=['{v} ran out of energy and lay down for "just five minutes".','{v} forgot to eat. For days. It is genuinely in the title of the show.','{v} ate their own emergency rations on the first morning and has now paid for it.','{v} gave up, wrote a one-star review of the arena and keeled over.','{v} collapsed from exhaustion, still insisting they were "more of a sprinter".','{v} fainted dramatically, made sure everyone was looking, and then did it properly.'];
+const SPENT=['{v} ran out of energy and lay down for "just five minutes".','{v} forgot to eat. For days. There was a sandwich in their pocket.','{v} ate their own emergency rations on the first morning and has now paid for it.','{v} gave up, wrote a one-star review of the arena and keeled over.','{v} collapsed from exhaustion, still insisting they were "more of a sprinter".','{v} fainted dramatically, made sure everyone was looking, and then did it properly.'];
 const HURT=['{a} got the better of {v}, who limped off shouting "this isn\'t over".','{a} and {v} had a scrap. {v} left early with a bruised everything.','{a} walloped {v}, who escaped by pretending to be a bush.','{v} picked a fight with {a} and immediately wanted to put it back.','{a} chased {v} for a mile. {v} got away but will not be sitting down for a while.','{a} landed a good one on {v}, who is telling everyone they tripped.'];
 const HURTW=['{a} swung {w} at {v} and mostly hit. {v} hobbled away.','{v} had a close encounter with {a} and {w}. Not close enough to finish it.','{a} chased {v} with {w}. {v} has discovered a new top speed.'];
 const QUIET=['{v} spent the time naming rocks. The favourite is Susan.','{v} practised an acceptance speech. It is too long.','{v} is giving a nature documentary voiceover to nobody.','{v} hid so well that they briefly could not find themselves.','{v} asked the cameras which one was their good side.','{v} tried to start a fire by glaring at some wood.','{v} heard a noise, attacked it bravely, and defeated their own rucksack.','{v} did some stretches and made that noise people make.','{v} is keeping morale high by singing. Morale has asked them to stop.','{v} wrote "HELP" on the ground, then corrected the punctuation.','{v} set an elaborate trap and is now stuck in it, but calm.','{v} asked the production team about the wifi. There is no wifi.'];
@@ -336,7 +336,7 @@ poison:['{a} poisoned {v} with {w}. {v} went green, then purple, then quiet.','{
 tangle:['{a} trussed {v} up with {w} and left them out for whatever was hungry. Something was.','{a} wrapped {v} up in {w} and rolled them off the highest thing available.','{v} struggled against {w} for an hour while {a} sold tickets. It ended badly, but it did sell out.','{a} tied {v} to a passing animal with {w} and slapped its bottom. {v} is now spread over quite a distance.']};
 const FB=['{a} beat {v} to death with {v}\'s own shoe.','{a} punched {v} so hard that {v}\'s clothes went out of fashion.','{a} headbutted {v} until only one of them had a head worth mentioning.','{a} snapped {v} like a breadstick and did the little crumb-brushing thing afterwards.','{a} folded {v} up like a deckchair, using only bare hands and spite.','{a} bit {v}. Then bit {v} again. The producers have stopped feeding {a} on purpose.','{a} drop-kicked {v} into a ravine and stayed to listen for the bottom.','{a} poked {v} in both eyes, spun them round and pointed them at a cliff.','{a} threw {v} at a wall. It took several goes and the wall is also in a bad way.','{a} sat on {v} and refused to move until it was over.'];
 FISTS.push('{a} slapped {v} so many times that it became a round of applause.','{a} tripped {v} up, and there was an awful lot of hill.','{a} wrestled {v} to the ground and stayed there, chatting, until {v} gave up on everything.','{a} threw a perfect punch. {v} caught it, with their face.');
-const SB=['{v} starved to death with a sandwich in their back pocket.','{v} dropped dead of exhaustion, face first, in something a badger had left.','{v} tried to eat their own boots and choked on a lace.','{v} died in the night. The others heard, and rolled over.','{v} ran out of food, then hope, then blood sugar, in that order, loudly.','{v} finally sat down. That was the last thing they did, and they did it badly.'];
+const SB=['{v} starved to death ten feet from a burger van.','{v} dropped dead of exhaustion, face first, in something a badger had left.','{v} tried to eat their own boots and choked on a lace.','{v} died in the night. The others heard, and rolled over.','{v} ran out of food, then hope, then blood sugar, in that order, loudly.','{v} finally sat down. That was the last thing they did, and they did it badly.'];
 SPENT.push('{v} ran on empty for three days, then stopped, then fell over like a wardrobe.','{v} died of tiredness, which every parent watching said was fair enough.');
 
 // Freak accidents, any arena: [cause, cartoon type, picture, hurt, death, death]
@@ -922,7 +922,7 @@ function moment(q,ppl,bg,night){
 function bub(x,y,t){const w=[...t].length*14.5+36;x=Math.max(60+w/2,Math.min(740-w/2,x));return `<g><path d="M${x-10} ${y+20}h26l-12 24Z" fill="#fff"/>${r(x-w/2,y-24,w,48,L,20)}<text x="${x}" y="${y+9}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="26" fill="${K}">${esc(t)}</text></g>`}
 // Which picture goes with an event or a decision
 function picture(e,ppl){
-  const h=e.ch,f=e.f,n=e.x.length,v=h[0]?.i;if(!h.length)return null;
+  const h=e.ch,f=e.f,n=e.x.length,v=h[0]?.i;if(!h.length||e.t==='twist')return null;
   if(e.t==='win')return{k:'win',v,n};
   if(e.t==='saved')return{k:'saved',v:f.v,a:f.a,n};
   if(e.t==='trap')return{k:'trap',v,ic:f.ic,n};
@@ -933,6 +933,34 @@ function picture(e,ppl){
     if(h[0].w&&e.x.includes(h[0].w))return{k:'prize',v,ic:PIC[h[0].w][0],n};
     return{k:'prize',v,ic:(FOODPIC.find(([q])=>q.test(e.x))||[0,['pie','meat','gift','soup'][n%4]])[1],n}}
   return h.length===2?{k:'pair',v,b:h[1].i,n}:{k:'idle',v,n}}
+
+</script><script>
+// Random extras: a secret trait for every player and a daily twist that changes the rules.
+// Trait: [name, what it does, stat changes, flag used by the simulation]
+const TRAITS=[
+['Clumsy','Weapons fall apart in your hands.',{},'clumsy'],['Glass cannon','Strength up 3, health down 3.',{strength:3,health:-3}],['Built like a wardrobe','Health up 3, speed down 3.',{health:3,speed:-3}],
+['Nine lives','You start with one free escape from death.',{},'lives'],['Jammy','Danger tends to miss you.',{},'luck'],['Cursed','Danger loves you, but so do power-up boxes.',{},'curse'],
+['Hangry','Strength up 2, stamina down 2.',{strength:2,stamina:-2}],['Late bloomer','You get better at fighting every day.',{},'late'],['Early peaker','Deadly on day one. Downhill from there.',{},'early'],
+['Sticky fingers','Beat somebody and you take their weapon.',{},'thief'],['Overthinker','Intelligence up 3, speed down 2.',{intelligence:3,speed:-2}],['Caffeinated','Speed up 3, intelligence down 2.',{speed:3,intelligence:-2}],
+['Something in your sock','You sneaked in a weapon.',{},'armed'],['Chaos magnet','You win fights you should lose, and lose fights you should win.',{},'chaos'],['Nosy','You find far more power-up boxes.',{},'nosy'],['Nobody special','No advantage. No excuses.',{}]];
+const rollTrait=t=>{t.q=ri(0,TRAITS.length-1);for(const[k,d]of Object.entries(TRAITS[t.q][2]))t.s[k]=clamp(t.s[k]+d,1,10)};
+// Twist: [name, effect, line, line]
+const TWISTS=[
+['Heatwave','tired','Somebody has turned the arena up to forty-five degrees. Everyone loses energy.','The producers have broken the thermostat. Everyone is sweating through their shoes and losing energy.'],
+['Acid drizzle','hurt','It is raining acid, but only lightly. Everyone loses 10 health.','The weather is "sunny with a chance of dissolving". Everyone loses 10 health.'],
+['Lost property day','shuffle','Every weapon has been muddled up and handed back to the wrong person.','All weapons were collected for cleaning and returned completely at random.'],
+['Weapons amnesty','disarm','A giant magnet has flown over and taken every weapon. Everyone is unarmed.','All weapons have been recalled for health and safety reasons. Everyone is unarmed.'],
+['Weapon rain','arm','It is raining weapons. Anyone without one has just caught something, one way or another.','A supply plane has sneezed. Everyone who was unarmed now has a weapon.'],
+['Quiet time','calm','The producers have called a day of peace. Nobody picks a fight today. The scenery did not agree to this.','It is a bank holiday. Fighting is suspended. Bears are not.'],
+['Double pay day','rampage','Kills are worth double today, so everybody has woken up furious.','Someone has told everyone what the others said about them. Expect a lot of fights today.'],
+['Opposite day','opposite','It is Opposite Day. In every fight today, the weaker player wins.','Gravity, logic and form have been suspended. Today the underdog wins every fight.'],
+['Health lottery','lottery','Everyone\'s health has been thrown in a hat and drawn out again.','The nurses mixed up the charts. Everybody now has somebody else\'s health.'],
+['Body swap','swap','{v} and {b} have sneezed at the same time and swapped all their stats.','{v} and {b} drank from the same cursed puddle. They have swapped stats and neither is happy.'],
+['Clerical error','revive','{v} has been sent back from the afterlife because of a clerical error.','{v} was only resting. {v} is back, a bit grey, and wants a word with somebody.','The producers have brought {v} back for the ratings.'],
+['Free lunch','feed','A burger van has driven into the arena by mistake. Everyone eats, heals and pretends to be friends.','The sponsors have sent pizza for everyone. Everybody feels better and nobody says thank you.'],
+['Wheel of Misfortune','wheel','The Wheel of Misfortune has been spun, and it has landed on {v}.','A giant wheel has risen out of the ground. It is pointing at {v}.'],
+['Double or nothing','coin','The producers flipped a coin for {v}.','{v} has been picked at random for a coin toss. {v} was not told what it was for.']];
+const BROKE=['{v}\'s weapon snapped in half. {v} is now holding a handle.','{v} dropped their weapon down a hole and is pretending it was on purpose.','{v} hit somebody so hard that the weapon has resigned.','{v}\'s weapon fell to bits. It was made on a Friday.'];
 
 </script><script>
 let R=Math.random;const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)],clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -953,7 +981,9 @@ function simulate(people,arena,seed,answers=[],rest=true,opt={}){
   finally{R=Math.random}}
 function play(people,arena,answers,rest,out,used,brutal){
   const A=ARENAS[arena],wp={};[...A.weapons,...A.scraps].forEach(w=>wp[w[0]]=w);
-  const T=people.map((p,i)=>({...p,s:{...p.s},i,asked:0,sh:'',cl:'',rg:0,hp:30+p.s.health*7,en:70+p.s.stamina*3,w:null,k:0,on:true}));
+  const T=people.map((p,i)=>({...p,s:{...p.s},i,asked:0,sh:'',cl:'',rg:0,hp:30+p.s.health*7,en:70+p.s.stamina*3,w:null,k:0,on:true,f:TRAITS[p.q]?.[3]}));
+  const heat=.6+R()*.9,peril=.6+R()*.9;let mood='',revived=false; // some games are bloodier or more dangerous than others
+  T.forEach(t=>{if(t.f==='lives')t.sh='Nine Lives';if(t.f==='armed')t.w=pick(A.scraps)[0]});
   let day=1,ph='The cache',dead=[];
   const live=()=>T.filter(t=>t.on),pow=t=>t.w?wp[t.w][1]:0,full=t=>30+t.s.health*7,perks=t=>[t.sh,t.cl,t.rg&&'Berserk'].filter(Boolean);
   // least-used item; key gives the text that identifies it
@@ -973,17 +1003,19 @@ function play(people,arena,answers,rest,out,used,brutal){
     v.on=false;v.hp=0;dead.push(v);if(a){a.k++;if(pow(v)>pow(a)){a.w=v.w;x+=` {a} also takes ${v.w}.`}}v.w=null;say('dead',x,a?{a,v}:{v},w,{f})};
   const fight=(a,b,ba=0,bb=0)=>{if(!a.on||!b.on)return;
     if(b.cl){const n=b.cl;b.cl='';return say('box',n[0]==='F'?'{a} came looking for {v}, stepped over what looked like a corpse and left. It was {v}.':'{a} walked straight past {v}, who was under the Invisibility Bedsheet trying not to giggle.',{a,v:b})}
-    const sc=t=>t.s.strength+pow(t)*.75+t.s.speed*.6+t.s.experience*.5+t.s.intelligence*.5+t.en/25+t.rg+R()*13;
-    let x=sc(a)+ba,y=sc(b)+bb;a.rg=b.rg=0;if(y>x){[a,b]=[b,a];[x,y]=[y,x]}
+    const sc=t=>t.s.strength+pow(t)*1.05+t.s.speed*.6+t.s.experience*.5+t.s.intelligence*.5+t.en/25+t.rg+(t.f==='chaos'?R()*34-9:R()*16)+(t.f==='late'?day*1.3:t.f==='early'?6-day*1.7:0);
+    let x=sc(a)+ba,y=sc(b)+bb;a.rg=b.rg=0;if(mood==='opposite'?x>y:y>x)[a,b]=[b,a];[x,y]=[Math.max(x,y),Math.min(x,y)];
     const h=b.hp;b.hp-=(day===1?28:20)+(x-y)*2.6+R()*22+day*3;a.hp=Math.max(6,a.hp-R()*14);a.en-=8;b.en-=10;
     const w=a.w,[ic,k]=w?PIC[w]:['fist','bonk'],r=rough(a,b);
     const wg=whoGroup(b);
     if(b.hp<=0)kill(b,wg&&R()<.3?pron(line(WHOK[wg]),b):w?r&&R()<.6?line(KB[k]):R()<.85&&(r||!wp[w].x)?line(wp[w].slice(2)):line(ANYW):line(r?[...FB,...FISTS]:FISTS),{a,w:w||'bare hands',k,ic});
-    else say('hurt',w&&R()<.6?line(HURTW):line(HURT),{a,v:b},w,{f:{a:a.i,v:b.i,w:w||'bare hands',n:Math.round(h-b.hp)}})};
+    else say('hurt',w&&R()<.6?line(HURTW):line(HURT),{a,v:b},w,{f:{a:a.i,v:b.i,w:w||'bare hands',n:Math.round(h-b.hp)}});
+    if(a.f==='thief'&&b.w&&pow(b)>pow(a)){[a.w,b.w]=[b.w,null];say('gain','{v} also robbed {b} and now has {w}.',{v:a,b},a.w)}
+    else if(w&&a.w===w&&live().length>1&&R()<(a.f==='clumsy'?.3:.1)){a.w=null;say('ok',line(BROKE),{v:a})}};
   const hurtBy=(v,n,x,die,f)=>{v.hp-=n;v.hp<=0?kill(v,die(),f):say(f.box?'trap':'hurt',x,{v},'',{f:{v:v.i,c:f.c,ic:f.ic,n:Math.round(n)}})};
   const hazard=v=>{
-    if(rough(v)&&R()<.3){const z=least(FREAK,z=>z[0]);return hurtBy(v,16+R()*34+day*4,z[3],()=>line(z.slice(4)),{c:z[0],k:z[1],ic:z[2]})}
-    const i=least(A.hazards.map((_,i)=>i).filter(i=>i<4||rough(v)),i=>DANGER[arena][i][0]),z=A.hazards[i],c=DANGER[arena][i][0],r=v.s[KEY[z[0]]||z[0]]+R()*12-day*.6;
+    const lk=v.f==='luck'?3:v.f==='curse'?-2.5:0;if(rough(v)&&R()<.3-lk*.05){const z=least(FREAK,z=>z[0]);return hurtBy(v,16+R()*34+day*4,z[3],()=>line(z.slice(4)),{c:z[0],k:z[1],ic:z[2]})}
+    const i=least(A.hazards.map((_,i)=>i).filter(i=>i<4||rough(v)),i=>DANGER[arena][i][0]),z=A.hazards[i],c=DANGER[arena][i][0],r=v.s[KEY[z[0]]||z[0]]+R()*12-day*.6+lk;
     const alt=n=>WAYS[z[0]][n].replace(/\{h\}/g,c);if(r>10)return say('ok',line([z[1],alt(1)]),{v});
     hurtBy(v,20+R()*36+day*5,line([z[2],alt(2)]),()=>rough(v)?line([HB[arena][i],...z.slice(3)]):line(z.slice(3)),{c,k:HPIC[c][1],ic:HPIC[c][0]})};
   const gas=(v,n)=>T.forEach(t=>{if(t.on&&t!==v)t.hp=Math.max(4,t.hp-n)});
@@ -999,7 +1031,7 @@ function play(people,arena,answers,rest,out,used,brutal){
     if(k==='heal')v.hp=full(v);else if(k==='shield')v.sh=p[0];else if(k==='cloak')v.cl=p[0];else if(k==='rage')v.rg=9;else if(k==='weapon')v.w=pick(A.weapons.filter(w=>w[1]>6))[0];else v.s[k]=Math.min(10,v.s[k]+3);
     say('box',p[2],{v},v.w,m)};
   const trap=v=>{const l=least(TRAPS,l=>l[2]);hurtBy(v,16+R()*26+day*2,l[2],()=>l[3],{c:'a trapped box',k:l[1],ic:l[0],box:1})};
-  const box=(t,o)=>{const bad=R()<.27;
+  const box=(t,o)=>{const bad=R()<(t.f==='curse'?.1:.27);
     if(t.bot)return bad?trap(t):power(t);
     const b=pick(o),c=ask(t,line(BOXX),[['Open it','Usually good. Not always.'],['Shake it first',`Uses intelligence: ${t.s.intelligence}. Spot a trap, or break what is inside.`],['Throw it at {b}','Hurts them if it is a trap. Helps them if it is not.']],'box',b);
     if(c===0)return bad?trap(t):power(t);
@@ -1017,7 +1049,7 @@ function play(people,arena,answers,rest,out,used,brutal){
   const eat=t=>say('gain',line(ATE).replace('{x}',line(R()<.65?FINDS[arena]:FOOD)),{v:t});
   const danger=t=>{const i=least(DANGER[arena].map((_,i)=>i).filter(i=>i<4||rough(t)),i=>DANGER[arena][i][0]),[h,x]=DANGER[arena][i],nat=A.hazards[i][0],ks=shuffle([nat,...shuffle(Object.keys(WAYS).filter(k=>k!==nat)).slice(0,2)]),
       c=ks[ask(t,x,ks.map(k=>[WAYS[k][0],`Uses ${KEY[k]||k}: ${t.s[KEY[k]||k]}`]),'danger',null,HPIC[h][0])],W=WAYS[c].map(l=>l.replace(/\{h\}/g,h));
-    if(t.s[KEY[c]||c]+(c===nat?2.5:0)+R()*12-day*.6>9)return say('ok',W[1],{v:t});
+    if(t.s[KEY[c]||c]+(c===nat?2.5:0)+R()*12-day*.6+(t.f==='luck'?3:t.f==='curse'?-2.5:0)>9)return say('ok',W[1],{v:t});
     hurtBy(t,20+R()*32+day*5,W[2],()=>rough(t)&&R()<.6?line([HB[arena][i]]):line(W.slice(3)),{c:h,k:HPIC[h][1],ic:HPIC[h][0]})};
   const meet=(t,b)=>{const c=ask(t,`{v} has spotted {b} up ahead, ${b.w?`holding ${b.w}`:'unarmed'} and looking ${b.hp<30?'half finished':b.hp<60?'a bit battered':'annoyingly healthy'}.`,[['Attack',`You get the jump on them. Strength: ${t.s.strength}`],['Sneak past',`Uses speed: ${t.s.speed}. Get caught and they strike first.`],['Offer a truce',`Uses intelligence: ${t.s.intelligence}. Share food, or get walloped.`]],'meet',b);
     if(c===0)return fight(t,b,3);
@@ -1042,23 +1074,37 @@ function play(people,arena,answers,rest,out,used,brutal){
     if(o.length===1)return duel(t,o[0]);
     const k=pick(['box','box','danger','danger','meet','meet','sit','sit','sit',...(t.hp<full(t)*.55?['weak','weak','weak']:[])].filter(k=>k!==t.lk));t.lk=k;
     k==='box'?box(t,o):k==='sit'?situation(t):k==='danger'?danger(t):k==='meet'?meet(t,pick(o)):weak(t)};
+  const twist=()=>{const L=live(),gone=T.filter(t=>!t.on),n=L.length;
+    const ok={revive:gone.length>0&&!revived&&n>1&&day<7&&R()<.7,shuffle:n>2&&L.some(t=>t.w),disarm:L.some(t=>t.w),arm:L.some(t=>!t.w),calm:n>2&&day<6,rampage:n>2,lottery:n>2,swap:n>2,opposite:n>1};
+    const w=least(TWISTS.filter(w=>ok[w[1]]!==false),w=>w[0]),k=w[1],x=line(w.slice(2)),[v,b]=shuffle(L),all=Object.fromEntries(L.map(t=>['_'+t.i,t])),tell=(who=all)=>say('twist',x,who,'',{tw:w[0]});
+    if(k==='tired')L.forEach(t=>t.en-=14);if(k==='hurt')L.forEach(t=>t.hp=Math.max(4,t.hp-10));
+    if(k==='shuffle'){const q=shuffle(L.map(t=>t.w));L.forEach((t,i)=>t.w=q[i])}
+    if(k==='disarm')L.forEach(t=>t.w=null);if(k==='arm')L.forEach(t=>{if(!t.w)t.w=pick([...A.weapons,...A.scraps])[0]});
+    if(k==='calm'||k==='rampage'||k==='opposite')mood=k;
+    if(k==='lottery'){const q=shuffle(L.map(t=>t.hp/full(t)));L.forEach((t,i)=>t.hp=Math.max(4,q[i]*full(t)))}
+    if(k==='feed')L.forEach(t=>{t.hp=Math.min(full(t),t.hp+18);t.en=Math.min(110,t.en+25)});
+    if(k==='swap'){const p=v.hp/full(v),q=b.hp/full(b);[v.s,b.s]=[b.s,v.s];v.hp=Math.max(4,p*full(v));b.hp=Math.max(4,q*full(b));return tell({v,b})}
+    if(k==='revive'){const z=pick(gone);revived=true;z.on=true;z.hp=full(z)*.6;z.en=70;z.w=null;dead=dead.filter(t=>t!==z);return tell({v:z,...all})}
+    if(k==='wheel'){tell({v});return R()<.5?power(v):hazard(v)}
+    if(k==='coin'){tell({v});if(R()<.5){v.hp=full(v);return say('gain','Heads. {v} is back to full health and unbearably pleased.',{v})}const n=Math.max(0,v.hp-6);v.hp=Math.min(v.hp,6);return say('hurt','Tails. {v} is down to almost nothing, and has asked to see the coin.',{v},'',{f:{v:v.i,c:'a coin toss',ic:'skull',n:Math.round(n)}})}
+    tell()};
   const rollcall=()=>{const n=live().length;if(n<2)return;
     say('head',line(dead.length?CALL:NOCALL).replace('{d}',dead.map(t=>`{#${t.i}}`).join(', ')).replace('{n}',n));dead=[]};
 
   // Day 1: the dash
   const run=shuffle(T.filter(t=>t.run)),hide=shuffle(T.filter(t=>!t.run));
   say('head',run.length?`The klaxon sounds. ${run.length} ${run.length>1?'run':'runs'} for the cache, ${hide.length||'nobody'} ${hide.length===1?'heads':'head'} for cover.`:'The klaxon sounds. Everyone runs away. The cache is left looking quite hurt.');
-  const n=Math.ceil(run.length*.75);let pool=[];while(pool.length<n)pool.push(...shuffle(A.weapons));
+  const n=Math.ceil(run.length*.95);let pool=[];while(pool.length<n)pool.push(...shuffle(A.weapons));
   pool=pool.slice(0,n).sort((a,b)=>b[1]-a[1]);
   run.map(t=>[t.s.speed+R()*6,t]).sort((a,b)=>b[0]-a[0]).forEach(([,t],i)=>{t.en+=10;
     if(pool[i]){t.w=pool[i][0];say('gain',i?pick(['{v} dived into the pile and came up holding {w}.','{v} elbowed through and grabbed {w}.','{v} wanted something better but has settled for {w}.']):'{v} got there first and picked up {w}.',{v:t},t.w)}
     else say('ok',line(EMPTY),{v:t})});
-  for(const t of run){const o=run.filter(x=>x.on&&x!==t);if(t.on&&o.length&&live().length>2&&R()<.8)fight(t,pick(o))}
-  hide.forEach((t,i)=>{t.en+=22;if(i<4)say('ok',line(FLEE),{v:t})});
+  for(const t of run){const o=run.filter(x=>x.on&&x!==t);if(t.on&&o.length&&live().length>2&&R()<.68)fight(t,pick(o))}
+  hide.forEach((t,i)=>{t.en+=12;if(i<4)say('ok',line(FLEE),{v:t})});
   ph='Night';hide.forEach(t=>{if(R()<.25+t.s.intelligence*.04){t.w=least(A.scraps,w=>w[0])[0];say('gain',line(ARMED),{v:t},t.w)}});
   rollcall();
 
-  while(live().length>1&&day<60){day++;
+  while(live().length>1&&day<60){day++;mood='';ph='Day';if(R()<.62)twist();
     for(ph of['Day','Night']){
       if(live().length<2)break;
       const feast=day===3&&ph==='Day'&&live().length>2;let quiet=0;
@@ -1072,13 +1118,13 @@ function play(people,arena,answers,rest,out,used,brutal){
         if(t.en<0){t.hp-=8-t.en*.3;if(t.hp<=0){kill(t,line(rough(t)?[...SB,...SPENT]:SPENT),{c:'exhaustion'});continue}}
         const o=live().filter(x=>x!==t);
         if(asks.has(t)){dilemma(t,o,feast);continue}
-        if(R()<.09){box(t,o);continue}
-        const r=R(),f=(ph==='Day'?.17:.1)+day*.025+(feast?.2:0)+(final?.25:0);
+        if(R()<(t.f==='nosy'?.24:.09)){box(t,o);continue}
+        const r=R(),f=mood==='calm'?0:((ph==='Day'?.17:.1)+day*.025)*heat+(feast?.2:0)+(final?.25:0)+(mood==='rampage'?.35:0),hz=.27*peril;
         if(r<f){const fresh=o.filter(x=>!done.has(x)),v=pick(fresh.length?fresh:o);done.add(v);fight(t,v)}
-        else if(r<f+.27)hazard(t);
-        else if(r<f+.39&&day<7){const g=(t.s.intelligence+t.s.experience)*2;t.en=Math.min(110,t.en+20+g);t.hp=Math.min(30+t.s.health*7,t.hp+8);if(quiet++<4)eat(t)}
-        else if(r<f+.43&&day<7){t.en=Math.min(110,t.en+40);t.hp=Math.min(30+t.s.health*7,t.hp+22);say('gain',line(GIFT),{v:t})}
-        else if(r<f+.55&&!t.w){t.w=least(R()<.4?A.weapons:A.scraps,w=>w[0])[0];say('gain',line(ARMED),{v:t},t.w)}
+        else if(r<f+hz)hazard(t);
+        else if(r<f+hz+.12&&day<7){const g=(t.s.intelligence+t.s.experience)*2;t.en=Math.min(110,t.en+20+g);t.hp=Math.min(30+t.s.health*7,t.hp+8);if(quiet++<4)eat(t)}
+        else if(r<f+hz+.16&&day<7){t.en=Math.min(110,t.en+40);t.hp=Math.min(30+t.s.health*7,t.hp+22);say('gain',line(GIFT),{v:t})}
+        else if(r<f+hz+.28&&!t.w){t.w=least(R()<.4?A.weapons:A.scraps,w=>w[0])[0];say('gain',line(ARMED),{v:t},t.w)}
         else if(quiet++<3){const b=o.find(x=>!done.has(x));if(b&&!final&&R()<.3)say('ok',line(adult(t,b)?[...PB,...PAIRS]:PAIRS),{v:t,b});else if(whoGroup(t)&&R()<.35)say('ok',pron(line(WHOQ[whoGroup(t)]),t),{v:t});else say('ok',line(R()<.3?A.quiet:adult(t)&&R()<.7?QB:QUIET),{v:t})}
       }}
     ph='Night';rollcall()}
@@ -1089,7 +1135,7 @@ function play(people,arena,answers,rest,out,used,brutal){
 {
 const $=q=>document.querySelector(q),app=$('#app'),SK='peckish-v1';
 const HOME=['#ffd23f','#23130f','#fff3c4','#c81e3a','#fff'];
-const VER=4;const SEX={m:'Male',f:'Female',x:'Other'};let S={v:'setup',ppl:[],n:0,ver:VER,tone:'brutal',seen:{},past:[]},timer,auto=false,err='',edit=null;
+const VERSION='2.0',VER=5;const SEX={m:'Male',f:'Female',x:'Other'};let S={v:'setup',ppl:[],n:0,ver:VER,tone:'brutal',seen:{},past:[]},timer,auto=false,err='',edit=null;
 const save=()=>{if(globalThis.NET?.on)return;try{localStorage.setItem(SK,JSON.stringify(S))}catch{}};
 
 const face=p=>`<svg viewBox="6 16 74 88" aria-hidden="true">${bean(p)}</svg>`;
@@ -1121,22 +1167,22 @@ const optx=(x,q)=>x.replace(/\{b\}/g,q.b==null?'them':`{#${q.b}}`);
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const cz=f=>f.c;
 const verdict=e=>{const f=e.f;return e.t==='dead'?`<h2>${f.a!=null?`${nm(f.a)} killed ${nm(f.v)}`:`${nm(f.v)} was killed by ${cz(f)}`}</h2>`:
- e.t==='saved'?`<h2>${nm(f.v)} survives!</h2>`:e.t==='box'?`<h3>${e.pu?`Power-up: ${e.pu}`:'Hidden!'}</h3>`:e.t==='trap'?`<h3>${nm(f.v)} opened a trap</h3>`:
+ e.t==='twist'?`<h2>Twist: ${e.tw}</h2>`:e.t==='saved'?`<h2>${nm(f.v)} survives!</h2>`:e.t==='box'?`<h3>${e.pu?`Power-up: ${e.pu}`:'Hidden!'}</h3>`:e.t==='trap'?`<h3>${nm(f.v)} opened a trap</h3>`:
  e.t==='hurt'&&f?`<h3>${f.a!=null?`${nm(f.a)} beat ${nm(f.v)}`:`${nm(f.v)} is hurt`}</h3>`:''};
 const foot=e=>{const f=e.f;if(!f)return'';const hp=e.ch.find(h=>h.i===f.v)?.hp;
  return e.t==='dead'?(f.a!=null?`<span>Weapon: ${f.w}. ${nm(f.a)} now has ${e.ch.find(h=>h.i===f.a).k} kill${e.ch.find(h=>h.i===f.a).k===1?'':'s'}.</span>`:''):f.n?`<span>${nm(f.v)} loses ${f.n} health and has ${hp} left.</span>`:''};
 function fold(n){const st=S.ppl.map(t=>({hp:30+t.s.health*7,w:null,k:0,on:true}));S.ev.slice(0,n).forEach(e=>e.ch.forEach(h=>st[h.i]=h));return st}
 const V={
 setup(){paint(HOME);scene('home',S.ppl);const e=S.ppl.find(t=>t.id===edit);
- return `<div><h1>The Peckish Games</h1><p>Add everyone, pass the phone round, and find out who lasts longest. Look out for power-up boxes, and be ready to make some terrible decisions. Two people minimum, no maximum.</p></div>
+ return `<div><h1>Humming Games</h1><p>Add everyone, pass the phone round, and find out who lasts longest. Look out for power-up boxes, and be ready to make some terrible decisions. Two people minimum, no maximum.</p></div>
  <form id="f"><label for="nm">Name<input id="nm" maxlength="24" autocomplete="off" value="${e?esc(e.name):''}"></label><label for="ag">Age<input id="ag" inputmode="numeric" maxlength="3" autocomplete="off" value="${e?e.age:''}"></label><fieldset class="sex"><legend>Character</legend>${Object.entries(SEX).map(([k,n])=>`<label><input type="radio" name="sx" id="sx-${k}" value="${k}" ${e?.g===k?'checked':''}><span>${n}</span></label>`).join('')}</fieldset><button>${e?'Save change':'Add player'}</button></form><p id="err" role="alert">${esc(err)}</p>
  ${S.ppl.length?`<ul class="people">${S.ppl.map(t=>`<li>${face(t)}<div><b>${esc(t.name)}</b><br>${t.g&&t.g!=='x'?SEX[t.g]+', ':'Age '}${t.age}${t.bot?', computer':''}${t.g?'':'<br>Tap Edit to pick male or female'}</div><button data-a="edit" data-i="${t.id}" aria-label="Edit ${esc(t.name)}">Edit</button><button data-a="del" data-i="${t.id}" aria-label="Remove ${esc(t.name)}">Remove</button></li>`).join('')}</ul>`:'<p class="card">Nobody has volunteered yet. Age sets your stamina and experience, and how your character looks and behaves. Luck sets the rest.</p>'}
  <fieldset><legend>Style</legend><button data-a="tone" data-i="0" aria-pressed="${S.tone!=='mild'}">Brutal</button><button data-a="tone" data-i="1" aria-pressed="${S.tone==='mild'}">Family friendly</button><p>${S.tone==='mild'?'Slapstick only. Nothing gory or rude.':'Dark, gory and rude. Under-13s still get the milder deaths.'}</p></fieldset>
- <div class="row"><button class="go" data-a="start" ${S.ppl.length<2?'disabled':''}>${S.ppl.length<2?'Add at least two players':`Send ${S.ppl.length} into the arena`}</button><button data-a="bot">Add a computer rival</button>${S.ppl.length?'<button data-a="clear">Clear all</button>':''}</div>`},
+ <div class="row"><button class="go" data-a="start" ${S.ppl.length<2?'disabled':''}>${S.ppl.length<2?'Add at least two players':`Send ${S.ppl.length} into the arena`}</button><button data-a="bot">Add a computer rival</button>${S.ppl.length?'<button data-a="clear">Clear all</button>':''}</div><p style="font-size:14px">Version ${VERSION}</p>`},
 arena(){const A=ARENAS[S.ar];paint(A.pal);scene(S.ar,S.ppl);
  return `<div><h1>${A.name}</h1><p>${A.blurb}</p></div><div><h3>In the weapons cache</h3></div><ul class="tags">${A.weapons.map(w=>`<li>${cap(w[0].replace(/^an? /,''))}</li>`).join('')}</ul><div class="row"><button class="go" data-a="choose">Meet the players</button><button data-a="spin">Pick another arena</button></div>`},
 choose(){const t=S.ppl[S.c],A=ARENAS[S.ar],h=S.ppl.filter(x=>!x.bot&&!x.o),sp=t.s.speed;scene(S.ar,S.ppl);paint(A.pal);
- return `<div class="pick"><div class="card" style="display:grid;gap:16px"><div class="who">${face(t)}<div><h2>${esc(t.name)}</h2><p>Age ${t.age}. Player ${h.indexOf(t)+1} of ${h.length}</p></div></div><div class="st">${Object.entries(t.s).map(([k,v])=>`<span>${cap(k)}</span><span class="bar"><i style="width:${v*10}%"></i></span><b>${v}</b>`).join('')}</div></div>
+ return `<div class="pick"><div class="card" style="display:grid;gap:16px"><div class="who">${face(t)}<div><h2>${esc(t.name)}</h2><p>Age ${t.age}. Player ${h.indexOf(t)+1} of ${h.length}</p></div></div><div class="st">${Object.entries(t.s).map(([k,v])=>`<span>${cap(k)}</span><span class="bar"><i style="width:${v*10}%"></i></span><b>${v}</b>`).join('')}</div>${TRAITS[t.q]?`<p><b>Secret trait: ${TRAITS[t.q][0]}</b><br>${TRAITS[t.q][1]}</p>`:''}</div>
  <div class="choice"><h2>Run for the cache?</h2><p>${sp>7?'You are quick. You could get first pick of the weapons.':sp>3?'Your speed is average. This could go either way.':'You are not built for speed. Most of the good stuff may be gone.'}</p><button class="go" data-a="run">Run for the weapons<span>Good chance of a proper weapon. Good chance of a fight.</span></button><button data-a="hide">Head for cover<span>Safe for now. You may end up defending yourself with ${A.scraps[0][0]}.</span></button></div></div>
  <div class="row">${h.indexOf(t)?'<button data-a="back">Back</button>':''}<button data-a="fate">Let fate choose for everyone left</button></div>`},
 play(){const e=S.ev[S.i],last=S.i+1>=S.ev.length,st=fold(S.i+1),n=st.filter(x=>x.on).length;paint(ARENAS[S.ar].pal);e.t==='dead'?$('#scene').innerHTML=cartoon(e.f,S.ppl,SC[S.ar]):picture(e,S.ppl)?$('#scene').innerHTML=moment(picture(e,S.ppl),S.ppl,SC[S.ar],e.p==='Night'):scene(S.ar,S.ppl,st.map(x=>x.on),e.p==='Night',e.t==='box'||e.t==='trap');
@@ -1152,12 +1198,12 @@ ask(){const q=S.ask,t=S.ppl[q.i],mx=30+q.s.health*7,e=S.ev.at(-1),st=fold(S.ev.l
  <div class="card" style="display:grid;gap:14px;align-content:start"><p>${q.w?cap(q.w):'Unarmed'}${q.pw.length?`. Power-ups: ${q.pw.join(', ')}`:''}</p><div class="st"><span>Condition</span><span class="bar"><i style="width:${Math.min(100,q.hp/mx*100)}%"></i></span><b>${q.hp}</b>${Object.entries(q.s).filter(([k])=>k!=='health').map(([k,v])=>`<span>${cap(k)}</span><span class="bar"><i style="width:${v*10}%"></i></span><b>${v}</b>`).join('')}</div></div></div>
  <div class="row"><button data-a="luck">Let fate choose</button><button data-a="noask">Stop asking for the rest of this game</button></div>`},
 end(){const {st,d,win,top,sc}=round();paint(ARENAS[S.ar].pal);$('#scene').innerHTML=moment({k:'win',v:win},S.ppl,SC[S.ar]);const F=S.ev.find(e=>e.t==='dead'),rn=S.ppl.filter(t=>t.run).length;
- const aw=[['First out',nm(d[0].i),'Thanks for coming.'],['So close',nm(d.at(-1).i),'Second place. The first loser.'],top>=0?['Most dangerous',nm(top),`${st[top].k} kill${st[top].k>1?'s':''}. Sleep with one eye open.`]:['Most dangerous',`<b>${ARENAS[S.ar].name}</b>`,'Nobody beat anybody. Embarrassing.'],['The scenery',`<b>${sc} of ${d.length}</b>`,'killed by the arena, hunger or their own ideas.'],['Cache gamble',`<b>${rn} ran for it</b>`,rn?`${S.ev.filter(e=>e.t==='dead'&&e.d===1).length} of them never saw day two.`:'Cowards, all of you.'],['Mystery boxes',`<b>${S.ev.filter(e=>e.pu).length} power-ups</b>`,`and ${S.ev.filter(e=>e.t==='trap').length} nasty surprises.`]];
+ const aw=[['First out',nm(d[0].i),'Thanks for coming.'],['So close',nm(d.at(-1).i),'Second place. The first loser.'],top>=0?['Most dangerous',nm(top),`${st[top].k} kill${st[top].k>1?'s':''}. Sleep with one eye open.`]:['Most dangerous',`<b>${ARENAS[S.ar].name}</b>`,'Nobody beat anybody. Embarrassing.'],['The scenery',`<b>${sc} of ${d.length}</b>`,'killed by the arena, hunger or their own ideas.'],['Cache gamble',`<b>${rn} ran for it</b>`,rn?`${S.ev.filter(e=>e.t==='dead'&&e.d===1).length} of them never saw day two.`:'Cowards, all of you.'],['Twists',`<b>${S.ev.filter(e=>e.t==='twist').length}</b>`,S.ev.some(e=>e.t==='twist')?[...new Set(S.ev.filter(e=>e.t==='twist').map(e=>e.tw))].join(', ')+'.':'A suspiciously normal game.'],['Mystery boxes',`<b>${S.ev.filter(e=>e.pu).length} power-ups</b>`,`and ${S.ev.filter(e=>e.t==='trap').length} nasty surprises.`]];
  return `<div><h1>${esc(S.ppl[win].name)} wins!</h1><p>Survived ${S.ev.at(-1).d} day${S.ev.at(-1).d>1?'s':''} in ${ARENAS[S.ar].name} with ${st[win].hp} health left, ${st[win].k||'no'} kill${st[win].k===1?'':'s'}, and ${st[win].w||'nothing but their bare hands'}.</p></div>
  <div class="row"><button class="go" data-a="again">Play again, same people</button><button data-a="change">Change players</button><button data-a="copy">Copy results</button></div>
  <div class="aw">${aw.map(a=>`<div class="card"><h3>${a[0]}</h3><span style="font-size:20px;overflow-wrap:anywhere">${a[1]}</span><span>${a[2]}</span></div>`).join('')}</div>
  <section><h2 style="margin-bottom:14px">How it all went wrong</h2><ol class="rank"><li><span>1</span><div>${nm(win)}<br>Survived. Will be unbearable about it.</div></li>${[...d].reverse().map((x,i)=>`<li><span>${i+2}</span><div>${d.length<25?`<div class="toon">${cartoon(x.e.f,S.ppl,SC[S.ar],1)}</div>`:''}<h3>${nm(x.i)}</h3><b>Day ${x.e.d}. Killed by ${x.a?`${nm(x.e.f.a)} with ${x.e.f.w}`:cz(x.e.f)}.</b><br>${tx(x.e.x)}</div></li>`).join('')}</ol></section>`}};
-function round(){const st=fold(S.ev.length),d=S.ev.filter(e=>e.t==='dead').map(e=>({e,i:e.ch.find(h=>!h.on).i,a:e.f.a!=null})),win=st.findIndex(x=>x.on),mx=Math.max(...st.map(x=>x.k));return{st,d,win,top:mx?st.findIndex(x=>x.k===mx):-1,sc:d.filter(x=>!x.a).length}}
+function round(){const st=fold(S.ev.length),raw=S.ev.filter(e=>e.t==='dead').map(e=>({e,i:e.ch.find(h=>!h.on).i,a:e.f.a!=null})),win=st.findIndex(x=>x.on),d=raw.filter((x,i)=>x.i!==win&&!raw.slice(i+1).some(y=>y.i===x.i)),mx=Math.max(...st.map(x=>x.k));return{st,d,win,top:mx?st.findIndex(x=>x.k===mx):-1,sc:d.filter(x=>!x.a).length}}
 
 const draw=()=>{clearTimeout(timer);app.innerHTML=V[S.v]();save();globalThis.NET?.after();if(S.v==='play'&&auto)timer=setTimeout(()=>act.next(),1500+S.ev[S.i].x.length*32)};
 const go=v=>{S.v=v;draw();scrollTo(0,0)};
@@ -1168,7 +1214,7 @@ const step=()=>{S.c=human(S.c+1);if(S.c<S.ppl.length)go('choose');else begin()};
 const run=()=>{const g=simulate(S.ppl,S.ar,S.seed,S.ans,S.rest,{tone:S.tone,seen:S.seen});S.ev=g.ev;S.used=g.used||null;S.ask=g.ask||null};
 const answer=i=>{S.ans.push(i);run();S.i++;go('play')};
 const begin=()=>{if(globalThis.NET?.hold())return;S.ppl.forEach(t=>t.bot&&decide(t));S.seed=Math.floor(R()*2**31);S.ans=[];S.rest=false;run();S.i=0;auto=false;go('play')};
-const fresh=()=>{S.ppl.forEach(t=>{t.s=rollStats(t.age);delete t.run});spin();go('arena')};
+const fresh=()=>{S.ppl.forEach(t=>{t.s=rollStats(t.age);rollTrait(t);delete t.run});spin();go('arena')};
 const act={
  tone(i){S.tone=i?'mild':'brutal';draw()},
  bot(){const l=RIVALS.filter(x=>!S.ppl.some(t=>t.name===x[0])),x=l.length?pick(l):['Rival '+(S.n+1),ri(18,80)];S.ppl.push({id:S.n++,name:x[0],age:x[1],g:RIVALSEX[x[0]]||pick(['m','f']),bot:true});err='';draw()},
@@ -1180,7 +1226,7 @@ const act={
  auto(){auto=!auto;draw()},answer(i){answer(i)},luck(){answer(ri(0,S.ask.opts.length-1))},noask(){S.rest=true;run();S.i++;go('play')},
  skip(){if(S.i+1>=S.ev.length)return act.next();const d=S.ev[S.i].d;let j=S.i;while(j+1<S.ev.length&&S.ev[j+1].d===d)j++;S.i=j===S.i?Math.min(j+1,S.ev.length-1):j;draw()},
  again(){fresh()},change(){go('setup')},
- async copy(){const{d,win}=round(),b=$('[data-a=copy]');try{await navigator.clipboard.writeText(`The Peckish Games: ${ARENAS[S.ar].name}\n1. ${S.ppl[win].name}, the winner\n`+[...d].reverse().map((x,i)=>`${i+2}. ${S.ppl[x.i].name}, killed on day ${x.e.d} by ${x.a?`${S.ppl[x.e.f.a].name} with ${x.e.f.w}`:cz(x.e.f)}. ${plain(x.e.x)}`).join('\n'));b.textContent='Copied'}catch{b.textContent='Copying is blocked here'}}};
+ async copy(){const{d,win}=round(),b=$('[data-a=copy]');try{await navigator.clipboard.writeText(`Humming Games: ${ARENAS[S.ar].name}\n1. ${S.ppl[win].name}, the winner\n`+[...d].reverse().map((x,i)=>`${i+2}. ${S.ppl[x.i].name}, killed on day ${x.e.d} by ${x.a?`${S.ppl[x.e.f.a].name} with ${x.e.f.w}`:cz(x.e.f)}. ${plain(x.e.x)}`).join('\n'));b.textContent='Copied'}catch{b.textContent='Copying is blocked here'}}};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const a=b.dataset.a;act[a](+b.dataset.i);if(!document.activeElement||document.activeElement===document.body)$(`[data-a=${a}]`)?.focus({preventScroll:true})}});
 app.addEventListener('submit',e=>{e.preventDefault();const name=$('#nm').value.trim(),v=$('#ag').value.trim(),age=+v,g=$('[name=sx]:checked')?.value;
  const bad=!name?'Every player needs a name.':!/^\d+$/.test(v)||age<1||age>120?'Enter an age between 1 and 120.':!g?'Choose male, female or other for the character.':S.ppl.some(t=>t.id!==edit&&t.name.toLowerCase()===name.toLowerCase())?`There is already a ${name}. Add an initial.`:'';
@@ -1248,7 +1294,7 @@ const leave=()=>{es?.close();clearTimeout(retry);if(N?.role==='host')push(N.code
 function fromHost(t){const g=parse(t.game),l=parse(t.live);
   if(!g||!l){N.none=!t.game;return guest({v:'gone'})}
   if(g.gid!==l.gid||!Array.isArray(g.ppl)||!(l.v==='setup'||ARENAS[g.ar]))return;
-  const ppl=g.ppl.slice(0,120).map(p=>({id:int(p.id,0,1e6),name:String(p.name||'').slice(0,24),age:int(p.age,1,120),g:['m','f'].includes(p.g)?p.g:'x',bot:!!p.bot||undefined,o:p.o?String(p.o):undefined,run:p.run===undefined?undefined:!!p.run,
+  const ppl=g.ppl.slice(0,120).map(p=>({id:int(p.id,0,1e6),name:String(p.name||'').slice(0,40),age:int(p.age,1,120),g:['m','f'].includes(p.g)?p.g:'x',bot:!!p.bot||undefined,o:p.o?String(p.o):undefined,run:p.run===undefined?undefined:!!p.run,q:p.q===undefined?undefined:int(p.q,0,TRAITS.length-1),
     s:p.s?Object.fromEntries(['health','stamina','strength','speed','intelligence','experience'].map(k=>[k,int(p.s[k],1,10)])):undefined}));
   const S={v:l.v,ppl,n:0,ar:g.ar,tone:g.tone==='mild'?'mild':'brutal',seed:int(g.seed,0,2**31),seen:g.seen&&typeof g.seen==='object'?g.seen:{},ans:(l.ans||[]).map(x=>int(x,0,9)),rest:!!l.rest,i:int(l.i,0,5000),past:[],gid:g.gid};
   if(!S.ppl.every(p=>p.s)&&S.v!=='setup')return;guest(S)}
@@ -1305,7 +1351,7 @@ const change0=act.change;act.change=()=>{change0();if(N)fromPlayers(tree)};
 const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1600)};
 const net={
  open(){open()},setdb(){G.S.v='db';G.draw()},home(){G.go('setup')},force(){forced=true;G.begin()},leave(){leave()},
- async share(b){const d={title:'The Peckish Games',text:'Join my game of The Peckish Games:',url:invite()};if(navigator.share)try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}net.copy(b)},
+ async share(b){const d={title:'Humming Games',text:'Join my game of Humming Games:',url:invite()};if(navigator.share)try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}net.copy(b)},
  async copy(b){try{await navigator.clipboard.writeText(invite());flash(b,'Copied')}catch{flash(b,'Press and hold the link to copy')}},
  rejoin(){G.app.innerHTML=form()},
  run(){net.pick(1)},hide(){net.pick(0)},pick(c){const S=N.S;N.sent=S.gid;push(`${N.code}/in/run/${N.pid}`,`${S.gid}:${c}`);guest(S)},
