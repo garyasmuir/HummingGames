@@ -1245,7 +1245,7 @@ function play(people,arena,answers,rest,out,used,brutal){
 {
 const $=q=>document.querySelector(q),app=$('#app'),SK='peckish-v1';
 const HOME=['#ffd23f','#23130f','#fff3c4','#c81e3a','#fff'];
-const VERSION='2.1',VER=6;const SEX={m:'Male',f:'Female',x:'Other'};let S={v:'setup',ppl:[],n:0,ver:VER,tone:'brutal',seen:{},past:[]},timer,auto=false,err='',edit=null;
+const VERSION='2.2',VER=6;const SEX={m:'Male',f:'Female',x:'Other'};let S={v:'setup',ppl:[],n:0,ver:VER,tone:'brutal',seen:{},past:[]},timer,auto=false,err='',edit=null;
 const save=()=>{if(globalThis.NET?.on)return;try{localStorage.setItem(SK,JSON.stringify(S))}catch{}};
 
 const face=p=>`<svg viewBox="6 16 74 88" aria-hidden="true">${bean(p)}</svg>`;
@@ -1291,7 +1291,7 @@ setup(){paint(HOME);scene('home',S.ppl);const e=S.ppl.find(t=>t.id===edit);
  ${S.ppl.length?`<ul class="people">${S.ppl.map(t=>`<li>${face(t)}<div><b>${esc(t.name)}</b><br>${t.g&&t.g!=='x'?SEX[t.g]+', ':'Age '}${t.age}${t.bot?', computer':''}${t.g?'':'<br>Tap Edit to pick male or female'}</div><button data-a="edit" data-i="${t.id}" aria-label="Edit ${esc(t.name)}">Edit</button><button data-a="del" data-i="${t.id}" aria-label="Remove ${esc(t.name)}">Remove</button></li>`).join('')}</ul>`:'<p class="card">Nobody has volunteered yet. Age sets your stamina and experience, and how your character looks and behaves. Luck sets the rest.</p>'}
  ${arenas()}
  <fieldset><legend>Style</legend><button data-a="tone" data-i="0" aria-pressed="${S.tone!=='mild'}">Brutal</button><button data-a="tone" data-i="1" aria-pressed="${S.tone==='mild'}">Family friendly</button><p>${S.tone==='mild'?'Slapstick only. Nothing gory or rude.':'Extremely gory, dark and rude. Under-13s still get the milder deaths.'}</p></fieldset>
- <div class="row"><button class="go" data-a="start" ${S.ppl.length<2?'disabled':''}>${S.ppl.length<2?'Add at least two players':`Send ${S.ppl.length} into the arena`}</button><button data-a="bot">Add a computer rival</button>${S.ppl.length?'<button data-a="clear">Clear all</button>':''}</div><p style="font-size:14px">Version ${VERSION}</p>`},
+ <div class="row"><button class="go" data-a="start" ${S.ppl.length<2?'disabled':''}>${S.ppl.length<2?'Add at least two players':`Send ${S.ppl.length} into the arena`}</button><button data-a="bot">Add a computer rival</button>${S.ppl.length?'<button data-a="clear">Clear all</button>':''}</div><p style="font-size:14px">Version ${VERSION}, updated 26 December 2026</p>`},
 arena(){const A=ARENAS[S.ar];paint(A.pal);scene(S.ar,S.ppl);
  return `<div><h1>${A.name}</h1><p>${A.blurb}</p></div><div><h3>In the weapons cache</h3></div><ul class="tags">${A.weapons.map(w=>`<li>${cap(w[0].replace(/^an? /,''))}</li>`).join('')}</ul><div class="row"><button class="go" data-a="choose">Meet the players</button></div>${arenas()}`},
 choose(){const t=S.ppl[S.c],A=ARENAS[S.ar],h=S.ppl.filter(x=>!x.bot&&!x.o),sp=t.s.speed;scene(S.ar,S.ppl);paint(A.pal);
